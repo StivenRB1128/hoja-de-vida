@@ -6,7 +6,7 @@
   "cargo": "Desarrollador de Software",
   "ubicacion": "Manizales, Caldas",
   "perfil": {
-    "resumen": "Tecnólogo en Análisis y Desarrollo de Software (SENA) y estudiante de 8.º semestre de Ingeniería en Informática en la Universidad de Caldas. Desarrollo aplicaciones web de frontend a backend con JavaScript, TypeScript, React, Next.js, Angular y NestJS, además de Java, PHP y Python, y trabajo con bases de datos MySQL, PostgreSQL y Oracle. Cuento con experiencia en soporte técnico, mantenimiento de equipos y redes. Proactivo, analítico y ordenado, con alta orientación a logros.",
+    "resumen": "Ingeniero en Informática de la Universidad de Caldas y Tecnólogo en Análisis y Desarrollo de Software del SENA. Desarrollo aplicaciones web de frontend a backend: interfaces con React, Next.js y Angular (JavaScript/TypeScript), APIs con Java, PHP, Python y NestJS, y bases de datos MySQL, PostgreSQL y Oracle, usando Docker, Git, Postman y pruebas unitarias con Jest y JUnit. Cuento con experiencia en soporte técnico, mantenimiento de equipos y redes. Proactivo, analítico y ordenado, con alta orientación a logros.",
     "buscando": "Aplicar mis conocimientos en desarrollo de software y aportar a los objetivos de la organización",
     "estado": "abierto a oportunidades"
   },
@@ -25,27 +25,12 @@
   "stack": [
     {
       "nombre": "JavaScript",
-      "grupo": "Lenguajes",
+      "grupo": "Frontend",
       "nivel": ""
     },
     {
       "nombre": "TypeScript",
-      "grupo": "Lenguajes",
-      "nivel": ""
-    },
-    {
-      "nombre": "Java",
-      "grupo": "Lenguajes",
-      "nivel": ""
-    },
-    {
-      "nombre": "PHP",
-      "grupo": "Lenguajes",
-      "nivel": ""
-    },
-    {
-      "nombre": "Python",
-      "grupo": "Lenguajes",
+      "grupo": "Frontend",
       "nivel": ""
     },
     {
@@ -69,6 +54,21 @@
       "nivel": ""
     },
     {
+      "nombre": "Java",
+      "grupo": "Backend",
+      "nivel": ""
+    },
+    {
+      "nombre": "PHP",
+      "grupo": "Backend",
+      "nivel": ""
+    },
+    {
+      "nombre": "Python",
+      "grupo": "Backend",
+      "nivel": ""
+    },
+    {
       "nombre": "NestJS",
       "grupo": "Backend",
       "nivel": ""
@@ -86,6 +86,31 @@
     {
       "nombre": "Oracle",
       "grupo": "Bases de datos",
+      "nivel": ""
+    },
+    {
+      "nombre": "Docker",
+      "grupo": "DevOps y testing",
+      "nivel": ""
+    },
+    {
+      "nombre": "Git",
+      "grupo": "DevOps y testing",
+      "nivel": ""
+    },
+    {
+      "nombre": "Postman",
+      "grupo": "DevOps y testing",
+      "nivel": ""
+    },
+    {
+      "nombre": "Jest",
+      "grupo": "DevOps y testing",
+      "nivel": ""
+    },
+    {
+      "nombre": "JUnit",
+      "grupo": "DevOps y testing",
       "nivel": ""
     }
   ],
@@ -148,7 +173,7 @@
   "educacion": [
     {
       "titulo": "Ingeniería en Informática",
-      "institucion": "Universidad de Caldas · Manizales ",
+      "institucion": "Universidad de Caldas · Manizales",
       "fechas": "Terminado"
     },
     {

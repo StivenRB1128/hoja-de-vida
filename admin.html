@@ -164,7 +164,8 @@
 <div id="toast"></div>
 
 <script>
-const DRAFT_KEY = 'cv_borrador';
+const DRAFT_KEY = 'cv_borrador_v2'; // { base: versión publicada sobre la que se editó, data }
+localStorage.removeItem('cv_borrador'); // formato anterior, sin versión base
 let data = {}, original = '{}';
 
 // ---------- Estructura del formulario ----------
@@ -331,7 +332,7 @@ function fitPreview() {
 function changed() {
   const json = JSON.stringify(data);
   const dirty = json !== original;
-  if (dirty) localStorage.setItem(DRAFT_KEY, json); else localStorage.removeItem(DRAFT_KEY);
+  if (dirty) localStorage.setItem(DRAFT_KEY, JSON.stringify({ base: original, data: json })); else localStorage.removeItem(DRAFT_KEY);
   $('#status').textContent = dirty ? '● Cambios sin publicar (borrador guardado)' : 'Sin cambios';
   $('#status').className = 'status' + (dirty ? ' dirty' : '');
   clearTimeout(previewTimer); previewTimer = setTimeout(refreshPreview, 150);
@@ -342,9 +343,17 @@ async function load() {
   try {
     const server = JSON.parse(await readRepoFile('data.json') || '{}');
     original = JSON.stringify(server);
-    const draft = localStorage.getItem(DRAFT_KEY);
-    data = draft ? JSON.parse(draft) : server;
-    if (draft && draft !== original) toast('Recuperé tus cambios sin publicar.');
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    data = server;
+    if (draft && draft.data !== original) {
+      if (draft.base === original) {
+        data = JSON.parse(draft.data); toast('Recuperé tus cambios sin publicar.');
+      } else if (confirm('Tienes un borrador sin publicar, pero la hoja de vida publicada cambió después de que lo hiciste.\n\nAceptar = usar el borrador (reemplaza lo publicado al publicar)\nCancelar = descartarlo y usar la versión publicada')) {
+        data = JSON.parse(draft.data); toast('Usando tu borrador. Revisa antes de publicar.');
+      } else {
+        localStorage.removeItem(DRAFT_KEY);
+      }
+    }
   } catch (e) {
     toast('No se pudo leer data.json. Abre el panel desde GitHub Pages o un servidor local.', 'err');
     data = {};
@@ -542,8 +551,12 @@ $('#accessForm').onsubmit = async e => {
 
 // ---------- Publicar ----------
 $('#btnPublish').onclick = async () => {
-  const btn = $('#btnPublish'); busy(btn, 'Publicando…');
+  const btn = $('#btnPublish');
   try {
+    const now = await readRepoFile('data.json');
+    if (now && JSON.stringify(JSON.parse(now)) !== original &&
+        !confirm('La hoja de vida publicada cambió desde que abriste el panel (quizá desde otro navegador).\n\n¿Publicar de todas formas y reemplazarla con lo que tienes aquí?')) return;
+    busy(btn, 'Publicando…');
     await writeRepoFile('data.json', JSON.stringify(data, null, 2) + '\n', 'Actualizar hoja de vida desde el panel');
     original = JSON.stringify(data); changed();
     toast('✅ Publicado. El sitio se actualiza en 1 o 2 minutos.', 'ok');
