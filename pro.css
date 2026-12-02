@@ -453,9 +453,21 @@ body.preview.pro-body .p-hero{min-height:780px}
   @page{size:A4;margin:10mm 0}
   body.pro-body{background:#fff!important}
   body.pro-body #cv{display:none!important}
-  body.pro-body #cv-print{display:grid!important;grid-template-columns:68mm 1fr!important;width:210mm!important;min-height:277mm;margin:0;box-shadow:none}
-  body.pro-body #cv-print main{padding:30px 30px 24px}
-  body.pro-body #cv-print aside{padding:28px 20px}
+  body.pro-body #cv-print{display:grid!important;grid-template-columns:66mm minmax(0,1fr)!important;width:210mm!important;min-height:277mm;margin:0;box-shadow:none;background:transparent!important;position:relative;z-index:0}
+  /* Fondo de la barra lateral repetido en todas las páginas (los elementos fijos se repiten al imprimir) */
+  body.pro-body #cv-print::before{content:"";position:fixed;left:0;top:0;bottom:0;width:66mm;background:#f1f5f9;z-index:-1}
+  body.pro-body #cv-print aside{background:transparent!important;padding:6mm 6mm 6mm 7mm;min-width:0}
+  body.pro-body #cv-print main{padding:6mm 12mm 6mm 8mm;min-width:0}
+  body.pro-body #cv-print .chip{white-space:normal}
+  body.pro-body #cv-print .contact li{word-break:break-word}
+  body.pro-body #cv-print .job-head,body.pro-body #cv-print .edu{gap:4mm}
+  body.pro-body #cv-print .job-head h3,body.pro-body #cv-print .edu>div{min-width:0}
+  body.pro-body #cv-print .date{flex-shrink:0}
+  body.pro-body #cv-print h2::after{max-width:100%}
+  body.pro-body #cv-print .proj{min-width:0;overflow-wrap:anywhere}
+  body.pro-body #cv-print .job,body.pro-body #cv-print .proj,body.pro-body #cv-print .edu,body.pro-body #cv-print .side-block{break-inside:avoid}
+  body.pro-body #cv-print section{break-inside:auto}
+  body.pro-body #cv-print h2{break-after:avoid}
   body.pro-body #cv-print .projects{grid-template-columns:1fr 1fr!important}
   body.pro-body #cv-print h1{font-size:34px}
   body.pro-body #cv-print h1 span{background:none!important;color:#6d28d9!important;-webkit-text-fill-color:#6d28d9!important}
