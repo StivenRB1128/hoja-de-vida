@@ -1,10 +1,15 @@
 {
-  "tema": "moderno",
+  "tema": "pro",
   "nombre": "Jose Stiven",
   "apellido": "Rodas Beltrán",
   "iniciales": "JR",
   "foto": "foto.jpg",
   "cargo": "Desarrollador de Software",
+  "roles": [
+    "Desarrollador de Software",
+    "Ingeniero en Informática",
+    "Frontend · Backend · Bases de datos"
+  ],
   "ubicacion": "Manizales, Caldas",
   "perfil": {
     "resumen": "Ingeniero en Informática de la Universidad de Caldas y Tecnólogo en Análisis y Desarrollo de Software del SENA. Desarrollo aplicaciones web de frontend a backend: interfaces con React, Next.js y Angular (JavaScript/TypeScript), APIs con Java, PHP, Python y NestJS, y bases de datos MySQL, PostgreSQL y Oracle, usando Docker, Git, Postman y pruebas unitarias con Jest y JUnit. Cuento con experiencia en soporte técnico, mantenimiento de equipos y redes. Proactivo, analítico y ordenado, con alta orientación a logros.",

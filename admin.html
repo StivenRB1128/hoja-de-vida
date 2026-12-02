@@ -138,7 +138,7 @@
 
 <div class="wrap">
   <div id="editor"></div>
-  <div id="previewBox"><div id="previewScale"><iframe id="preview" src="index.html?preview=1&v=4" title="Vista previa"></iframe></div></div>
+  <div id="previewBox"><div id="previewScale"><iframe id="preview" src="index.html?preview=1&v=5" title="Vista previa"></iframe></div></div>
 </div>
 </div>
 
@@ -169,12 +169,13 @@ localStorage.removeItem('cv_borrador'); // formato anterior, sin versión base
 let data = {}, original = '{}';
 
 // ---------- Estructura del formulario ----------
-const TEMAS_PANEL = [['terminal', 'Terminal (editor de código)'], ['moderno', 'Moderno (claro, índigo)'], ['oscuro', 'Oscuro elegante (cian y violeta)'], ['ejecutivo', 'Ejecutivo (azul marino y dorado)']];
+const TEMAS_PANEL = [['pro', '⭐ Destacado (animado, tipo portafolio)'], ['terminal', 'Terminal (editor de código)'], ['moderno', 'Moderno (claro, índigo)'], ['oscuro', 'Oscuro elegante (cian y violeta)'], ['ejecutivo', 'Ejecutivo (azul marino y dorado)']];
 const SCHEMA = [
   { title: 'Diseño', type: 'root', hint: 'Elige el estilo visual de tu hoja de vida. La vista previa cambia al instante.', fields: [['tema', 'Estilo', 'select']] },
   { title: 'Datos personales', type: 'root', photo: true, fields: [
     ['nombre', 'Nombre'], ['apellido', 'Apellido'], ['cargo', 'Cargo (ej. Desarrollador Full Stack)'],
-    ['ubicacion', 'Ciudad, país'], ['iniciales', 'Iniciales (se ven si no hay foto)'] ] },
+    ['ubicacion', 'Ciudad, país'], ['iniciales', 'Iniciales (se ven si no hay foto)'],
+    ['roles', 'Frases que se escriben solas en el diseño Destacado (una por línea)', 'lines'] ] },
   { title: 'Perfil', type: 'obj', key: 'perfil', fields: [
     ['resumen', 'Resumen sobre ti', 'textarea'], ['buscando', 'Qué estás buscando'], ['estado', 'Comentario al lado (ej. disponible)'] ] },
   { title: 'Contacto', type: 'list', key: 'contacto', label: 'texto',

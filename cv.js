@@ -8,7 +8,7 @@ const safeUrl = u => {
 const list = a => Array.isArray(a) ? a : [];
 
 // Estilos disponibles. "terminal" es el diseño de editor de código.
-const TEMAS = ['terminal', 'moderno', 'oscuro', 'ejecutivo'];
+const TEMAS = ['pro', 'terminal', 'moderno', 'oscuro', 'ejecutivo'];
 
 const ICONOS = {
   mail: '<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
@@ -26,6 +26,9 @@ function renderCV(d) {
   const urlTema = new URLSearchParams(location.search).get('tema');
   const tema = TEMAS.includes(urlTema) ? urlTema : TEMAS.includes(d.tema) ? d.tema : 'terminal';
   const term = tema === 'terminal';
+  if (window.__proCleanup) window.__proCleanup();
+  document.body.dataset.tema = tema;
+  if (tema === 'pro' && window.renderPro) return window.renderPro(d, document.getElementById('cv'));
 
   const L = term
     ? { contacto: 'contacto', stack: 'tech_stack', herr: 'herramientas', soft: 'soft_skills', idiomas: 'idiomas', exp: 'experiencia', proy: 'proyectos', edu: 'educación', cursos: 'cursos_y_certificaciones' }
