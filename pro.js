@@ -49,6 +49,10 @@
     star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
     ext: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
   };
+  I.check = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>';
+  I.rocket = '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>';
+  I.book = '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>';
+  const STRENGTH_ICONS = ['code', 'db', 'check', 'server', 'rocket', 'book'];
   const svg = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k] || I.link}</svg>`;
 
   const contactKind = c => {
@@ -117,8 +121,21 @@
       [list(d.experiencia).length, 'Experiencias laborales', 'briefcase'],
     ].filter(s => s[0] > 0);
 
+    // Sobre mí
+    const parrafos = list(p.parrafos).filter(Boolean).length ? list(p.parrafos).filter(Boolean) : (p.resumen ? [p.resumen] : []);
+    const years = list(d.experiencia).flatMap(j => String(j.fechas || '').match(/\b(19|20)\d{2}\b/g) || []).map(Number);
+    const cap = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+    const facts = [
+      d.ubicacion && ['loc', 'Ubicación', d.ubicacion],
+      list(d.educacion)[0] && ['cap', 'Formación', list(d.educacion)[0].titulo],
+      years.length && ['briefcase', 'En tecnología desde', String(Math.min(...years))],
+      p.estado && ['spark', 'Estado', cap(p.estado)],
+    ].filter(Boolean);
+    const fortalezas = list(d.fortalezas).filter(f => f && f.titulo);
+    const trayectoria = list(d.trayectoria).filter(t => t && (t.anio || t.texto));
+
     let n = 0;
-    const head = (kicker, title, sub = '') => `<div class="p-head reveal"><span class="p-kicker">${String(++n).padStart(2, '0')} // ${kicker}</span><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>`;
+    const head =(kicker, title, sub = '') => `<div class="p-head reveal"><span class="p-kicker">${String(++n).padStart(2, '0')} // ${kicker}</span><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>`;
     const navLinks = [['sobre-mi', 'Sobre mí'], ['stack', 'Stack'], ['experiencia', 'Experiencia'], hasProj && ['proyectos', 'Proyectos'], ['formacion', 'Formación'], ['contacto', 'Contacto']].filter(Boolean);
     const socials = contacts.map(c => {
       const k = contactKind(c), url = safeUrl(c.url);
@@ -170,8 +187,9 @@
       <section id="sobre-mi" class="p-sec" data-sec>
         ${head('sobre mí', 'Construyo software de <span class="p-hl">principio a fin</span>')}
         <div class="p-about">
-          <div class="reveal"><div class="p-card p-about-main tilt">
-            ${p.resumen ? `<p>${esc(p.resumen)}</p>` : ''}
+          <div class="reveal"><div class="p-card p-about-main">
+            ${parrafos.map((t, i) => `<p${i === 0 ? ' class="p-lead"' : ''}>${esc(t)}</p>`).join('')}
+            ${facts.length ? `<div class="p-facts">${facts.map(([ic, k, v]) => `<div class="p-fact"><i>${svg(ic)}</i><div><small>${k}</small><b>${esc(v)}</b></div></div>`).join('')}</div>` : ''}
             ${p.buscando ? `<div class="p-goal">${svg('target')}<div><b>Objetivo</b><br>${esc(p.buscando)}</div></div>` : ''}
           </div></div>
           <div class="p-side">
@@ -181,6 +199,17 @@
               <div class="p-pills">${list(d.soft).map(s => `<span class="p-pill">${esc(s)}</span>`).join('')}</div></div></div>` : ''}
           </div>
         </div>
+
+        ${fortalezas.length ? `<div class="p-subhead reveal"><h3>Lo que aporto</h3></div>
+        <div class="p-strengths">${fortalezas.map((f, i) => `<div class="reveal" style="--d:${i * 90}ms"><div class="p-card p-strength tilt">
+          <span class="p-str-ico">${svg(I[f.icono] ? f.icono : STRENGTH_ICONS[i % STRENGTH_ICONS.length])}</span>
+          <h4>${esc(f.titulo)}</h4>${f.texto ? `<p>${esc(f.texto)}</p>` : ''}
+          <span class="p-str-n">${String(i + 1).padStart(2, '0')}</span>
+        </div></div>`).join('')}</div>` : ''}
+
+        ${trayectoria.length ? `<div class="p-subhead reveal"><h3>Mi trayectoria</h3></div>
+        <div class="p-journey reveal"><ol>${trayectoria.map((t, i) => `<li style="--d:${300 + i * 140}ms">
+          <span class="p-j-year">${esc(t.anio)}</span><span class="p-j-dot"></span><p>${esc(t.texto)}</p></li>`).join('')}</ol></div>` : ''}
       </section>
 
       ${stack.length || list(d.herramientas).length ? `<section id="stack" class="p-sec" data-sec>

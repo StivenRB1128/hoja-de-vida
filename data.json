@@ -14,7 +14,12 @@
   "perfil": {
     "resumen": "Ingeniero en Informática de la Universidad de Caldas y Tecnólogo en Análisis y Desarrollo de Software del SENA. Desarrollo aplicaciones web de frontend a backend: interfaces con React, Next.js y Angular (JavaScript/TypeScript), APIs con Java, PHP, Python y NestJS, y bases de datos MySQL, PostgreSQL y Oracle, usando Docker, Git, Postman y pruebas unitarias con Jest y JUnit. Cuento con experiencia en soporte técnico, mantenimiento de equipos y redes. Proactivo, analítico y ordenado, con alta orientación a logros.",
     "buscando": "Aplicar mis conocimientos en desarrollo de software y aportar a los objetivos de la organización",
-    "estado": "abierto a oportunidades"
+    "estado": "abierto a oportunidades",
+    "parrafos": [
+      "Soy Ingeniero en Informática de la Universidad de Caldas y Tecnólogo en Análisis y Desarrollo de Software del SENA. Me enfoco en convertir ideas en aplicaciones web completas: desde la interfaz que usa la persona hasta la API y la base de datos que la sostienen.",
+      "Mi camino en la tecnología empezó en 2018 con el soporte técnico: mantenimiento de equipos, redes y atención a usuarios. Esa base me dio algo que hoy aplico en cada proyecto: entender cómo funcionan los sistemas de punta a punta y resolver problemas con calma y método.",
+      "Trabajo con orden y cuidando la calidad: escribo pruebas, uso control de versiones y contenedores, y sigo formándome constantemente en desarrollo web, calidad de software y programación."
+    ]
   },
   "contacto": [
     {
@@ -228,6 +233,58 @@
       "titulo": "Inglés pre-intermedio (180 h)",
       "institucion": "Confa y Centro Colombo Americano",
       "fechas": "2019"
+    }
+  ],
+  "fortalezas": [
+    {
+      "titulo": "Desarrollo full stack",
+      "texto": "Interfaces con React, Next.js y Angular, y APIs con Java, PHP, Python y NestJS.",
+      "icono": "code"
+    },
+    {
+      "titulo": "Bases de datos",
+      "texto": "Modelo y consulto datos en MySQL, PostgreSQL y Oracle.",
+      "icono": "db"
+    },
+    {
+      "titulo": "Calidad y buenas prácticas",
+      "texto": "Pruebas unitarias con Jest y JUnit, Git para el control de versiones y Docker para los entornos.",
+      "icono": "check"
+    },
+    {
+      "titulo": "Base en infraestructura",
+      "texto": "Experiencia en soporte técnico, mantenimiento de equipos y redes desde 2018.",
+      "icono": "server"
+    }
+  ],
+  "trayectoria": [
+    {
+      "anio": "2018",
+      "texto": "Primer trabajo en sistemas: auxiliar en MakroNET"
+    },
+    {
+      "anio": "2020",
+      "texto": "Bachiller académico y técnico SENA"
+    },
+    {
+      "anio": "2021",
+      "texto": "Soporte técnico en la Corporación JOC"
+    },
+    {
+      "anio": "2022",
+      "texto": "Técnico laboral en soporte (INCET)"
+    },
+    {
+      "anio": "2024",
+      "texto": "Cursos SENA de desarrollo web y calidad de software"
+    },
+    {
+      "anio": "2025",
+      "texto": "Tecnólogo en Análisis y Desarrollo de Software (SENA)"
+    },
+    {
+      "anio": "2026",
+      "texto": "Ingeniero en Informática (Universidad de Caldas)"
     }
   ]
 }

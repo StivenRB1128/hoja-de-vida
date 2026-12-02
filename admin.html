@@ -138,7 +138,7 @@
 
 <div class="wrap">
   <div id="editor"></div>
-  <div id="previewBox"><div id="previewScale"><iframe id="preview" src="index.html?preview=1&v=5" title="Vista previa"></iframe></div></div>
+  <div id="previewBox"><div id="previewScale"><iframe id="preview" src="index.html?preview=1&v=6" title="Vista previa"></iframe></div></div>
 </div>
 </div>
 
@@ -176,8 +176,15 @@ const SCHEMA = [
     ['nombre', 'Nombre'], ['apellido', 'Apellido'], ['cargo', 'Cargo (ej. Desarrollador Full Stack)'],
     ['ubicacion', 'Ciudad, país'], ['iniciales', 'Iniciales (se ven si no hay foto)'],
     ['roles', 'Frases que se escriben solas en el diseño Destacado (una por línea)', 'lines'] ] },
-  { title: 'Perfil', type: 'obj', key: 'perfil', fields: [
-    ['resumen', 'Resumen sobre ti', 'textarea'], ['buscando', 'Qué estás buscando'], ['estado', 'Comentario al lado (ej. disponible)'] ] },
+  { title: 'Perfil y Sobre mí', type: 'obj', key: 'perfil', fields: [
+    ['parrafos', 'Sobre mí: párrafos del diseño Destacado (uno por línea; el primero sale más grande)', 'lines'],
+    ['resumen', 'Resumen corto (lo usan los otros diseños)', 'textarea'], ['buscando', 'Qué estás buscando (objetivo)'], ['estado', 'Estado (ej. abierto a oportunidades)'] ] },
+  { title: 'Lo que aporto (Sobre mí)', type: 'list', key: 'fortalezas', label: 'titulo',
+    hint: 'Tarjetas de fortalezas del diseño Destacado. Ícono opcional: code, db, check, server, rocket, book, tools, spark, heart, target, globe.',
+    fields: [['titulo', 'Título'], ['texto', 'Descripción corta', 'textarea'], ['icono', 'Ícono (opcional)']] },
+  { title: 'Mi trayectoria (Sobre mí)', type: 'list', key: 'trayectoria', label: 'anio',
+    hint: 'Línea de tiempo animada del diseño Destacado. Ordena del año más antiguo al más reciente.',
+    fields: [['anio', 'Año'], ['texto', 'Qué pasó ese año']] },
   { title: 'Contacto', type: 'list', key: 'contacto', label: 'texto',
     hint: 'Etiqueta corta a la izquierda (mail, tel, git, in, web). El link es opcional.',
     fields: [['etiqueta', 'Etiqueta'], ['texto', 'Texto visible'], ['url', 'Link (https://, mailto:, tel:)']] },
