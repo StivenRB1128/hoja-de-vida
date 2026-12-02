@@ -188,7 +188,8 @@ body.pro-body ::selection{background:#a78bfa;color:#05070d}
 .p-group h3 span{display:flex;align-items:center;gap:10px}
 .p-group h3 svg{color:var(--g)}
 .p-group h3 small{font:500 12px var(--mono);color:var(--mut);padding:3px 9px;border-radius:999px;border:1px solid var(--bd)}
-.p-techs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.p-techs{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:10px}
+@media (min-width:1000px){.p-stack>div:last-child:nth-child(4n+1){grid-column:1/-1}.p-stack>div:last-child:nth-child(4n+1) .p-techs{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}}
 .p-tech{display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px 6px 13px;border-radius:15px;background:rgba(255,255,255,.03);border:1px solid transparent;text-align:center;transition:transform .3s,background .3s,border-color .3s}
 .p-tech:hover{background:rgba(255,255,255,.07);border-color:var(--g);transform:translateY(-5px)}
 .p-tech img,.p-tech b{width:38px;height:38px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}

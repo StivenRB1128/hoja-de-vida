@@ -65,6 +65,11 @@
       "nivel": ""
     },
     {
+      "nombre": "Tailwind",
+      "grupo": "Frontend",
+      "nivel": ""
+    },
+    {
       "nombre": "Java",
       "grupo": "Backend",
       "nivel": ""
@@ -82,6 +87,36 @@
     {
       "nombre": "NestJS",
       "grupo": "Backend",
+      "nivel": ""
+    },
+    {
+      "nombre": "Prisma",
+      "grupo": "Backend",
+      "nivel": ""
+    },
+    {
+      "nombre": "Flutter",
+      "grupo": "Móvil y escritorio",
+      "nivel": ""
+    },
+    {
+      "nombre": "Dart",
+      "grupo": "Móvil y escritorio",
+      "nivel": ""
+    },
+    {
+      "nombre": "React Native",
+      "grupo": "Móvil y escritorio",
+      "nivel": ""
+    },
+    {
+      "nombre": "Expo",
+      "grupo": "Móvil y escritorio",
+      "nivel": ""
+    },
+    {
+      "nombre": "Electron",
+      "grupo": "Móvil y escritorio",
       "nivel": ""
     },
     {
@@ -325,7 +360,7 @@
   "fortalezas": [
     {
       "titulo": "Desarrollo full stack",
-      "texto": "Interfaces con React, Next.js y Angular, y APIs con Java, PHP, Python y NestJS.",
+      "texto": "Interfaces con React, Next.js y Angular, APIs con Java, PHP, Python y NestJS, y apps móviles con Flutter y React Native.",
       "icono": "code"
     },
     {

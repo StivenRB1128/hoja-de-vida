@@ -64,7 +64,7 @@
     if (e === 'in' || /linked/.test(e) || u.includes('linkedin.com')) return 'linkedin';
     return 'link';
   };
-  const groupIcon = g => { g = String(g).toLowerCase(); return /front/.test(g) ? 'code' : /back/.test(g) ? 'server' : /dato|data|db/.test(g) ? 'db' : /devops|test|herram/.test(g) ? 'tools' : 'spark'; };
+  const groupIcon = g => { g = String(g).toLowerCase(); return /front/.test(g) ? 'code' : /back/.test(g) ? 'server' : /dato|data|db/.test(g) ? 'db' : /m[oó]vil|mobile|escritorio/.test(g) ? 'tel' : /devops|test|herram/.test(g) ? 'tools' : 'spark'; };
   const GROUP_COLORS = ['#22d3ee', '#a78bfa', '#f472b6', '#34d399', '#fbbf24'];
 
   window.renderPro = function (d, cv) {
