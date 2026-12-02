@@ -30,6 +30,9 @@ aside{background:var(--bg);color:#c9d1d9;padding:30px 22px}
 .bar .track{height:6px;background:var(--panel);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
 .bar .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.grp+.grp{margin-top:12px}
+.grp-name{font:500 10px var(--mono);color:#8b949e;margin-bottom:6px}
+.grp-name::before{content:"▸ ";color:var(--accent2)}
 .chip{font:500 10px var(--mono);padding:4px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:#c9d1d9}
 .lang{font:400 11px var(--mono);margin-bottom:6px}
 .lang b{color:#fff;font-weight:500}

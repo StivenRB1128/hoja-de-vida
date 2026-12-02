@@ -14,6 +14,21 @@ function renderCV(d) {
   const avatar = d.foto ? `<img src="${esc(d.foto)}" alt="Foto">` : esc(ini);
   const block = (title, body, show = true) => show ? `<div class="side-block"><div class="side-title">${title}</div>${body}</div>` : '';
   const chips = a => `<div class="chips">${list(a).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>`;
+  // Tecnologías agrupadas por "grupo". Con nivel (1-100) se dibuja barra; sin nivel, etiqueta.
+  const stackHtml = a => {
+    const groups = [];
+    list(a).forEach(s => {
+      let g = groups.find(x => x.name === (s.grupo || ''));
+      if (!g) groups.push(g = { name: s.grupo || '', items: [] });
+      g.items.push(s);
+    });
+    const lvl = s => Math.max(0, Math.min(100, Number(s.nivel) || 0));
+    return groups.map(g => {
+      const bars = g.items.filter(lvl).map(s => `<div class="bar"><div class="lbl"><span>${esc(s.nombre)}</span><span>${lvl(s)}%</span></div><div class="track"><div class="fill" style="width:${lvl(s)}%"></div></div></div>`).join('');
+      const tags = g.items.filter(s => !lvl(s)).map(s => s.nombre);
+      return `<div class="grp">${g.name ? `<div class="grp-name">${esc(g.name)}</div>` : ''}${bars}${tags.length ? chips(tags) : ''}</div>`;
+    }).join('');
+  };
   const eduList = a => list(a).map(e => `
       <div class="edu">
         <div><h3>${esc(e.titulo)}</h3><p>${esc(e.institucion)}</p></div>
@@ -31,10 +46,7 @@ function renderCV(d) {
       const txt = url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(c.texto)}</a>` : `<span>${esc(c.texto)}</span>`;
       return `<li><span class="k">${esc(c.etiqueta)}</span>${txt}</li>`;
     }).join('')}${d.ubicacion ? `<li><span class="k">loc</span><span>${esc(d.ubicacion)}</span></li>` : ''}</ul>`)}
-    ${block('tech_stack', list(d.stack).map(s => {
-      const v = Math.max(0, Math.min(100, Number(s.nivel) || 0));
-      return `<div class="bar"><div class="lbl"><span>${esc(s.nombre)}</span><span>${v}%</span></div><div class="track"><div class="fill" style="width:${v}%"></div></div></div>`;
-    }).join(''), list(d.stack).length)}
+    ${block('tech_stack', stackHtml(d.stack), list(d.stack).length)}
     ${block('herramientas', chips(d.herramientas), list(d.herramientas).length)}
     ${block('soft_skills', chips(d.soft), list(d.soft).length)}
     ${block('idiomas', list(d.idiomas).map(i => `<div class="lang"><b>${esc(i.idioma)}</b> <i>— ${esc(i.nivel)}</i></div>`).join(''), list(d.idiomas).length)}

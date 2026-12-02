@@ -138,7 +138,7 @@
 
 <div class="wrap">
   <div id="editor"></div>
-  <div id="previewBox"><div id="previewScale"><iframe id="preview" src="index.html?preview=1" title="Vista previa"></iframe></div></div>
+  <div id="previewBox"><div id="previewScale"><iframe id="preview" src="index.html?preview=1&v=3" title="Vista previa"></iframe></div></div>
 </div>
 </div>
 
@@ -177,8 +177,9 @@ const SCHEMA = [
   { title: 'Contacto', type: 'list', key: 'contacto', label: 'texto',
     hint: 'Etiqueta corta a la izquierda (mail, tel, git, in, web). El link es opcional.',
     fields: [['etiqueta', 'Etiqueta'], ['texto', 'Texto visible'], ['url', 'Link (https://, mailto:, tel:)']] },
-  { title: 'Tech stack (barras)', type: 'list', key: 'stack', label: 'nombre',
-    fields: [['nombre', 'Tecnología'], ['nivel', 'Nivel (0-100)', 'number']] },
+  { title: 'Tech stack', type: 'list', key: 'stack', label: 'nombre',
+    hint: 'El grupo las agrupa (ej. Frontend). Si pones un nivel de 1 a 100 se muestra como barra; si lo dejas vacío, como etiqueta.',
+    fields: [['nombre', 'Tecnología'], ['grupo', 'Grupo (ej. Lenguajes, Frontend…)'], ['nivel', 'Nivel 1-100 (vacío = sin barra)', 'number']] },
   { title: 'Herramientas', type: 'tags', key: 'herramientas', hint: 'Sepáralas con comas.' },
   { title: 'Habilidades blandas', type: 'tags', key: 'soft', hint: 'Sepáralas con comas.' },
   { title: 'Idiomas', type: 'list', key: 'idiomas', label: 'idioma',
@@ -207,10 +208,10 @@ function h(tag, attrs = {}, ...kids) {
   el.append(...kids);
   return el;
 }
-const toInput = (v, t) => t === 'lines' ? (v || []).join('\n') : t === 'tags' ? (v || []).join(', ') : (v ?? '');
+const toInput = (v, t) => t === 'number' ? (v ? v : '') : t === 'lines' ? (v || []).join('\n') : t === 'tags' ? (v || []).join(', ') : (v ?? '');
 const fromInput = (s, t) => t === 'lines' ? s.split('\n').map(x => x.trim()).filter(Boolean)
   : t === 'tags' ? s.split(',').map(x => x.trim()).filter(Boolean)
-  : t === 'number' ? Math.max(0, Math.min(100, Number(s) || 0)) : s;
+  : t === 'number' ? (s === '' ? '' : Math.max(0, Math.min(100, Number(s) || 0))) : s;
 
 function toast(msg, kind = '') {
   const t = $('#toast');
@@ -288,7 +289,7 @@ function buildEditor() {
         body.append(box);
       });
       body.append(h('button', { class: 'add', onclick: () => {
-        const nuevo = {}; s.fields.forEach(([k, , t]) => nuevo[k] = (t === 'lines' || t === 'tags') ? [] : t === 'number' ? 50 : '');
+        const nuevo = {}; s.fields.forEach(([k, , t]) => nuevo[k] = (t === 'lines' || t === 'tags') ? [] : '');
         arr.push(nuevo); changed(); buildEditor();
         const items = $('#editor').querySelectorAll('details')[si].querySelectorAll('.item');
         items[items.length - 1]?.querySelector('input,textarea')?.focus();

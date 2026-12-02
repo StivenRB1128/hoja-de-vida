@@ -14,8 +14,22 @@
     { "etiqueta": "mail", "texto": "jestiben1128@gmail.com", "url": "mailto:jestiben1128@gmail.com" },
     { "etiqueta": "tel", "texto": "324 983 1975", "url": "tel:+573249831975" }
   ],
-  "stack": [],
-  "herramientas": ["PHP", "MySQL", "HTML", "CSS", "Bases de datos", "Calidad de software", "Soporte técnico", "Mantenimiento de equipos", "Redes"],
+  "stack": [
+    { "nombre": "JavaScript", "grupo": "Lenguajes", "nivel": "" },
+    { "nombre": "TypeScript", "grupo": "Lenguajes", "nivel": "" },
+    { "nombre": "Java", "grupo": "Lenguajes", "nivel": "" },
+    { "nombre": "PHP", "grupo": "Lenguajes", "nivel": "" },
+    { "nombre": "Python", "grupo": "Lenguajes", "nivel": "" },
+    { "nombre": "React", "grupo": "Frontend", "nivel": "" },
+    { "nombre": "Next.js", "grupo": "Frontend", "nivel": "" },
+    { "nombre": "Angular", "grupo": "Frontend", "nivel": "" },
+    { "nombre": "CSS", "grupo": "Frontend", "nivel": "" },
+    { "nombre": "NestJS", "grupo": "Backend", "nivel": "" },
+    { "nombre": "MySQL", "grupo": "Bases de datos", "nivel": "" },
+    { "nombre": "PostgreSQL", "grupo": "Bases de datos", "nivel": "" },
+    { "nombre": "Oracle", "grupo": "Bases de datos", "nivel": "" }
+  ],
+  "herramientas": ["Calidad de software", "Soporte técnico", "Mantenimiento de equipos", "Redes"],
   "soft": ["Proactividad", "Pensamiento analítico", "Orientación a logros", "Organización", "Relaciones interpersonales", "Conciliación"],
   "idiomas": [
     { "idioma": "Español", "nivel": "nativo" },
