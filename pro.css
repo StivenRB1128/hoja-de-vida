@@ -468,7 +468,15 @@ body.preview.pro-body .p-hero{min-height:780px}
   body.pro-body #cv-print .job,body.pro-body #cv-print .proj,body.pro-body #cv-print .edu,body.pro-body #cv-print .side-block{break-inside:avoid}
   body.pro-body #cv-print section{break-inside:auto}
   body.pro-body #cv-print h2{break-after:avoid}
-  body.pro-body #cv-print .projects{grid-template-columns:1fr 1fr!important}
+  body.pro-body #cv-print section{margin-top:18px}
+  body.pro-body #cv-print h2{margin-bottom:9px}
+  body.pro-body #cv-print .projects{gap:8px}
+  body.pro-body #cv-print .projects>.proj:last-child:nth-child(odd){grid-column:1/-1}
+  body.pro-body #cv-print .proj{padding:9px 11px}
+  body.pro-body #cv-print .proj .t::before{display:none}
+  body.pro-body #cv-print .proj p{margin:3px 0 5px;line-height:1.45}
+  body.pro-body #cv-print .edu{margin-bottom:6px}
+  body.pro-body #cv-print .job{margin-bottom:12px}  body.pro-body #cv-print .projects{grid-template-columns:1fr 1fr!important}
   body.pro-body #cv-print h1{font-size:34px}
   body.pro-body #cv-print h1 span{background:none!important;color:#6d28d9!important;-webkit-text-fill-color:#6d28d9!important}
 }
