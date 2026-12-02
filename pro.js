@@ -14,7 +14,7 @@
     'spring boot': 'spring/spring-original', django: 'django/django-plain', fastapi: 'fastapi/fastapi-original', flask: 'flask/flask-original',
     mysql: 'mysql/mysql-original', postgresql: 'postgresql/postgresql-original', postgres: 'postgresql/postgresql-original',
     oracle: 'oracle/oracle-original', mongodb: 'mongodb/mongodb-original', sqlite: 'sqlite/sqlite-original', redis: 'redis/redis-original',
-    docker: 'docker/docker-original', git: 'git/git-original', github: 'github/github-original', postman: 'postman/postman-original',
+    docker: 'docker/docker-original', git: 'git/git-original', github: 'github/github-original', 'github actions': 'githubactions/githubactions-original', postman: 'postman/postman-original',
     jest: 'jest/jest-plain', junit: 'junit/junit-original', linux: 'linux/linux-original', figma: 'figma/figma-original',
     firebase: 'firebase/firebase-original', flutter: 'flutter/flutter-original', dart: 'dart/dart-original',
     'react native': 'react/react-original', expo: 'expo/expo-original', prisma: 'prisma/prisma-original', electron: 'electron/electron-original', aws: 'amazonwebservices/amazonwebservices-original-wordmark', kotlin: 'kotlin/kotlin-original',

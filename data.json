@@ -159,6 +159,11 @@
       "nombre": "JUnit",
       "grupo": "DevOps y testing",
       "nivel": ""
+    },
+    {
+      "nombre": "GitHub Actions",
+      "grupo": "DevOps y testing",
+      "nivel": ""
     }
   ],
   "herramientas": [
@@ -195,7 +200,8 @@
         "Desarrollé el backend con NestJS, Prisma y MySQL/PostgreSQL: autenticación JWT, roles por perfil y aislamiento de datos por empresa y por sede.",
         "Construí el frontend web con Next.js y una aplicación de escritorio para Windows con impresión local.",
         "Implementé POS, pantalla de cocina en tiempo real, inventario por receta, códigos de barras, compras, créditos, contabilidad y suscripciones con pagos en línea.",
-        "Despliego y mantengo la plataforma en producción, con migraciones y respaldos de la base de datos."
+        "Mantengo la plataforma en producción con integración continua en GitHub Actions (validación y seguridad), 94 archivos de pruebas automatizadas y 49 migraciones de base de datos.",
+        "Más de 260 commits y cerca de 30 módulos de API: caja, inventario, finanzas, tienda en línea, suscripciones y auditoría."
       ],
       "stack": [
         "NestJS",
@@ -204,7 +210,8 @@
         "Prisma",
         "MySQL",
         "Docker",
-        "Electron"
+        "Electron",
+        "GitHub Actions"
       ]
     },
     {
@@ -248,6 +255,7 @@
         "Arquitectura multiempresa con roles y autenticación JWT",
         "Compras, proveedores, créditos, domicilios y pagos en línea",
         "Aplicación para Windows con impresión local",
+        "Pruebas automatizadas e integración continua con GitHub Actions",
         "Despliegue con Docker y bases MySQL o PostgreSQL"
       ],
       "tecnologias": [
@@ -259,7 +267,8 @@
         "PostgreSQL",
         "Tailwind",
         "Docker",
-        "Electron"
+        "Electron",
+        "GitHub Actions"
       ],
       "link": "",
       "lenguaje": "TypeScript",
