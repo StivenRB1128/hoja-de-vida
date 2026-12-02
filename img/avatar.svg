@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Avatar estilo anime de Jose Stiven">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset=".55" stop-color="#c7d2fe"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcdcc4"/>
+      <stop offset="1" stop-color="#f3c2a2"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2838"/>
+      <stop offset="1" stop-color="#15131c"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2838"/>
+      <stop offset="1" stop-color="#6b6676" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93a4b1"/>
+      <stop offset="1" stop-color="#6f8291"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="45%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#a8714a"/>
+      <stop offset=".6" stop-color="#6b4027"/>
+      <stop offset="1" stop-color="#3a2113"/>
+    </radialGradient>
+    <clipPath id="eyeL"><path d="M151 199 Q156 180 172 179 Q188 180 191 196 Q186 214 171 215 Q155 213 151 199 Z"/></clipPath>
+    <clipPath id="eyeR"><path d="M209 196 Q212 180 228 179 Q244 180 249 199 Q245 213 229 215 Q214 214 209 196 Z"/></clipPath>
+    <clipPath id="circle"><circle cx="200" cy="200" r="200"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#circle)">
+    <!-- Fondo -->
+    <rect width="400" height="400" fill="url(#bg)"/>
+    <g fill="#ffffff" opacity=".75">
+      <path d="M62 92 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+      <path d="M334 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+      <path d="M346 238 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/>
+      <circle cx="84" cy="250" r="3"/><circle cx="318" cy="128" r="2.5"/>
+    </g>
+    <text x="300" y="112" font-family="Consolas, monospace" font-size="30" font-weight="700" fill="#4f46e5" opacity=".28">&lt;/&gt;</text>
+    <text x="48" y="178" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#0891b2" opacity=".25">{ }</text>
+
+    <!-- Camiseta -->
+    <path d="M34 400 C44 338 104 312 158 302 L242 302 C296 312 356 338 366 400 Z" fill="url(#shirt)"/>
+    <path d="M104 330 C120 350 124 380 122 400" stroke="#64778a" stroke-width="3" fill="none" opacity=".6"/>
+    <path d="M296 330 C280 350 276 380 278 400" stroke="#64778a" stroke-width="3" fill="none" opacity=".6"/>
+
+    <!-- Cuello -->
+    <path d="M170 246 L230 246 L235 306 Q200 336 165 306 Z" fill="url(#skin)"/>
+    <path d="M170 258 Q200 292 230 258 L232 284 Q200 306 168 284 Z" fill="#dba082" opacity=".55"/>
+    <!-- Cuello de la camiseta -->
+    <path d="M158 302 Q200 350 242 302" fill="none" stroke="#5c6e7d" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Pelo de atrás -->
+    <path d="M120 196 C104 128 134 64 204 60 C274 58 306 118 284 196 C278 168 270 146 258 132 L142 132 C130 146 124 168 120 196 Z" fill="url(#hair)"/>
+
+    <!-- Orejas -->
+    <ellipse cx="124" cy="206" rx="15" ry="23" fill="url(#skin)"/>
+    <path d="M128 194 Q118 206 128 220" stroke="#d9957a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="276" cy="206" rx="15" ry="23" fill="url(#skin)"/>
+    <path d="M272 194 Q282 206 272 220" stroke="#d9957a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Audífono -->
+    <rect x="114" y="204" width="16" height="22" rx="7" fill="#111018"/>
+    <rect x="117" y="207" width="5" height="8" rx="2.5" fill="#4b4a58"/>
+
+    <!-- Cara -->
+    <path d="M130 168 C126 228 148 284 200 292 C252 284 274 228 270 168 C268 118 240 98 200 98 C160 98 132 118 130 168 Z" fill="url(#skin)"/>
+    <!-- Sombra del flequillo -->
+    <path d="M132 152 C150 136 178 132 200 134 C226 132 252 138 268 152 L268 164 C250 150 226 146 200 148 C176 146 150 150 132 164 Z" fill="#d99c80" opacity=".3"/>
+
+    <!-- Degradado de los lados (fade) -->
+    <path d="M131 184 C128 164 131 150 138 144 L144 150 C140 160 138 172 138 186 Z" fill="url(#fade)" opacity=".8"/>
+    <path d="M269 184 C272 164 269 150 262 144 L256 150 C260 160 262 172 262 186 Z" fill="url(#fade)" opacity=".8"/>
+
+    <!-- Copete con mechones peinados hacia un lado -->
+    <path d="M130 150 C122 98 160 58 216 60 C262 62 292 92 284 150
+             C278 132 270 122 262 116 C264 128 262 138 258 146
+             C250 128 238 116 224 110 C228 122 226 132 220 140
+             C210 124 196 114 180 112 C184 124 182 132 176 138
+             C168 126 156 122 146 124 C148 134 146 142 140 148
+             C136 144 133 146 130 150 Z" fill="url(#hair)"/>
+    <path d="M150 98 C176 74 232 72 262 94" stroke="#4d4865" stroke-width="6" fill="none" stroke-linecap="round" opacity=".75"/>
+    <path d="M178 84 C200 76 226 78 244 88" stroke="#6f6a8c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M196 112 C212 104 232 106 246 116" stroke="#3a3650" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
+
+<!-- Volumen del copete -->
+    <path d="M150 92 C160 58 206 40 248 54 C270 62 284 78 286 98 C274 84 258 76 242 74 C256 82 266 94 270 108 C252 92 232 84 210 84 C222 90 230 98 234 108 C214 94 186 90 164 96 C158 96 153 94 150 92 Z" fill="url(#hair)"/>
+    <path d="M168 76 C190 56 230 52 256 66" stroke="#4d4865" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+    <path d="M196 64 C214 58 234 60 248 68" stroke="#7a7498" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+
+    <!-- Cejas -->
+    <path d="M150 166 Q169 154 189 161" stroke="#1b1824" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M211 161 Q231 154 250 166" stroke="#1b1824" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+    <!-- Ojos estilo anime -->
+    <g>
+      <path d="M151 199 Q156 180 172 179 Q188 180 191 196 Q186 214 171 215 Q155 213 151 199 Z" fill="#ffffff"/>
+      <g clip-path="url(#eyeL)">
+        <ellipse cx="172" cy="199" rx="12.5" ry="16" fill="url(#iris)"/>
+        <ellipse cx="172" cy="201" rx="6" ry="7.5" fill="#1a0e08"/>
+        <ellipse cx="177" cy="192" rx="4.6" ry="5.2" fill="#ffffff"/>
+        <circle cx="166" cy="207" r="2.2" fill="#ffffff" opacity=".9"/>
+      </g>
+      <path d="M147 194 Q154 176 172 176 Q190 177 195 192" stroke="#17141f" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <path d="M158 213 Q171 217 184 212" stroke="#b77d68" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g>
+      <path d="M209 196 Q212 180 228 179 Q244 180 249 199 Q245 213 229 215 Q214 214 209 196 Z" fill="#ffffff"/>
+      <g clip-path="url(#eyeR)">
+        <ellipse cx="229" cy="199" rx="12.5" ry="16" fill="url(#iris)"/>
+        <ellipse cx="229" cy="201" rx="6" ry="7.5" fill="#1a0e08"/>
+        <ellipse cx="234" cy="192" rx="4.6" ry="5.2" fill="#ffffff"/>
+        <circle cx="223" cy="207" r="2.2" fill="#ffffff" opacity=".9"/>
+      </g>
+      <path d="M205 192 Q210 177 228 176 Q246 176 253 194" stroke="#17141f" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <path d="M216 212 Q229 217 242 213" stroke="#b77d68" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Nariz -->
+    <path d="M203 220 Q208 232 199 236" stroke="#d08b6c" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+    <!-- Rubor -->
+    <ellipse cx="152" cy="236" rx="15" ry="7.5" fill="#f59e9a" opacity=".38"/>
+    <ellipse cx="248" cy="236" rx="15" ry="7.5" fill="#f59e9a" opacity=".38"/>
+
+    <!-- Boca (media sonrisa) -->
+    <path d="M184 256 Q200 266 218 252" stroke="#a9524c" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <path d="M194 264 Q201 267 208 263" stroke="#e7a08e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+
+    <!-- Lunar -->
+    <circle cx="214" cy="272" r="1.8" fill="#8a5a44" opacity=".7"/>
+  </g>
+</svg>
