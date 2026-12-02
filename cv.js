@@ -21,14 +21,24 @@ const icono = k => {
   return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONOS[key]}</svg>`;
 };
 
-function renderCV(d) {
+// opts.el y opts.tema permiten dibujar una copia en otro contenedor (versión para PDF)
+function renderCV(d, opts = {}) {
   d = d || {};
   const urlTema = new URLSearchParams(location.search).get('tema');
-  const tema = TEMAS.includes(urlTema) ? urlTema : TEMAS.includes(d.tema) ? d.tema : 'terminal';
+  const tema = opts.tema || (TEMAS.includes(urlTema) ? urlTema : TEMAS.includes(d.tema) ? d.tema : 'terminal');
   const term = tema === 'terminal';
-  if (window.__proCleanup) window.__proCleanup();
-  document.body.dataset.tema = tema;
-  if (tema === 'pro' && window.renderPro) return window.renderPro(d, document.getElementById('cv'));
+  if (!opts.el) {
+    if (window.__proCleanup) window.__proCleanup();
+    document.body.dataset.tema = tema;
+    const pr = document.getElementById('cv-print');
+    if (pr) pr.innerHTML = '';
+    if (tema === 'pro' && window.renderPro) {
+      window.renderPro(d, document.getElementById('cv'));
+      // El diseño animado es para pantalla; al imprimir se usa un documento A4 limpio
+      if (pr) renderCV(d, { el: pr, tema: 'impreso' });
+      return;
+    }
+  }
 
   const L = term
     ? { contacto: 'contacto', stack: 'tech_stack', herr: 'herramientas', soft: 'soft_skills', idiomas: 'idiomas', exp: 'experiencia', proy: 'proyectos', edu: 'educación', cursos: 'cursos_y_certificaciones' }
@@ -81,8 +91,8 @@ function renderCV(d) {
         ${p.buscando ? `<p class="goal"><b>Objetivo:</b> ${esc(p.buscando)}${p.estado ? ` <span class="badge">${esc(p.estado)}</span>` : ''}</p>` : ''}
       </div>`;
 
-  const cv = document.getElementById('cv');
-  cv.className = `page t-${tema}`;
+  const cv = opts.el || document.getElementById('cv');
+  cv.className = tema === 'impreso' ? 'page t-moderno t-impreso' : `page t-${tema}`;
   cv.innerHTML = `
   <aside>
     ${term ? '<div class="dots"><span></span><span></span><span></span></div>' : ''}
@@ -115,7 +125,7 @@ function renderCV(d) {
       return `<div class="proj">
         <div class="t">${name}</div>
         ${pr.descripcion ? `<p>${esc(pr.descripcion)}</p>` : ''}
-        <div class="meta">${pr.lenguaje ? `<span><span class="dot" style="background:${esc(/^#[0-9a-f]{3,8}$/i.test(pr.color || '') ? pr.color : '#8b949e')}"></span>${esc(pr.lenguaje)}</span>` : ''}${pr.estrellas ? `<span>★ ${esc(pr.estrellas)}</span>` : ''}</div>
+        ${list(pr.tecnologias).length ? `<div class="meta techs">${list(pr.tecnologias).map(esc).join(' · ')}</div>` : `<div class="meta">${pr.lenguaje ? `<span><span class="dot" style="background:${esc(/^#[0-9a-f]{3,8}$/i.test(pr.color || '') ? pr.color : '#8b949e')}"></span>${esc(pr.lenguaje)}</span>` : ''}${pr.estrellas ? `<span>★ ${esc(pr.estrellas)}</span>` : ''}</div>`}
       </div>`;
     }).join('')}</div>`, list(d.proyectos).length)}
 
@@ -135,6 +145,7 @@ function renderCV(d) {
       g.appendChild(c);
     }
   }
+  if (opts.el) return;
   document.body.dataset.tema = tema;
   document.title = `${[d.nombre, d.apellido].filter(Boolean).join(' ')} — Hoja de vida`;
 }

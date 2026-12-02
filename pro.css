@@ -437,3 +437,26 @@ body.preview.pro-body .p-hero{min-height:780px}
   .p-contact-card::after{display:none}
   .p-foot{margin-top:3mm}
 }
+
+/* =====================================================================
+   VERSIÓN PARA PDF del diseño Destacado: documento A4 limpio
+   ===================================================================== */
+#cv-print{display:none}
+.t-impreso{--ac:#0e7490;--ac2:#7c3aed;--soft:#ecfeff}
+.t-impreso aside{background:#f1f5f9}
+.t-impreso .avatar{box-shadow:0 0 0 3px #22d3ee,0 0 0 6px #a78bfa}
+.t-impreso .meta.techs{display:block;font:500 9.5px/1.5 var(--mono);color:#475569}
+.t-impreso .projects{grid-template-columns:1fr 1fr}
+.t-impreso h2{break-after:avoid}
+.t-impreso .edu,.t-impreso .side-block{break-inside:avoid}
+@media print{
+  @page{size:A4;margin:10mm 0}
+  body.pro-body{background:#fff!important}
+  body.pro-body #cv{display:none!important}
+  body.pro-body #cv-print{display:grid!important;grid-template-columns:68mm 1fr!important;width:210mm!important;min-height:277mm;margin:0;box-shadow:none}
+  body.pro-body #cv-print main{padding:30px 30px 24px}
+  body.pro-body #cv-print aside{padding:28px 20px}
+  body.pro-body #cv-print .projects{grid-template-columns:1fr 1fr!important}
+  body.pro-body #cv-print h1{font-size:34px}
+  body.pro-body #cv-print h1 span{background:none!important;color:#6d28d9!important;-webkit-text-fill-color:#6d28d9!important}
+}
