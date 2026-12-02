@@ -6,7 +6,7 @@
   "cargo": "Desarrollador de Software",
   "ubicacion": "Manizales, Caldas",
   "perfil": {
-    "resumen": "Tecnólogo en Análisis y Desarrollo de Software (SENA) y estudiante de 8.º semestre de Ingeniería en Informática en la Universidad de Caldas. Desarrollo aplicaciones web de frontend a backend con JavaScript, TypeScript, React, Next.js, Angular y NestJS, además de Java, PHP y Python, y trabajo con bases de datos MySQL, PostgreSQL y Oracle. Cuento con experiencia en soporte técnico, mantenimiento de equipos y redes. Proactivo, analítico y ordenado, con alta orientación a logros.",
+    "resumen": "Ingeniero en Informática de la Universidad de Caldas (grado en diciembre de 2026) y Tecnólogo en Análisis y Desarrollo de Software del SENA. Desarrollo aplicaciones web de frontend a backend con JavaScript, TypeScript, React, Next.js, Angular y NestJS, además de Java, PHP y Python, y trabajo con bases de datos MySQL, PostgreSQL y Oracle. Cuento con experiencia en soporte técnico, mantenimiento de equipos y redes. Proactivo, analítico y ordenado, con alta orientación a logros.",
     "buscando": "Aplicar mis conocimientos en desarrollo de software y aportar a los objetivos de la organización",
     "estado": "abierto a oportunidades"
   },
@@ -60,7 +60,7 @@
   ],
   "proyectos": [],
   "educacion": [
-    { "titulo": "Ingeniería en Informática", "institucion": "Universidad de Caldas · Manizales — cursando 8.º semestre", "fechas": "En curso" },
+    { "titulo": "Ingeniería en Informática", "institucion": "Universidad de Caldas · Manizales — grado el 11 de diciembre de 2026", "fechas": "Dic 2026" },
     { "titulo": "Tecnólogo en Análisis y Desarrollo de Software", "institucion": "SENA · La Dorada", "fechas": "2025" },
     { "titulo": "Técnico Laboral en Auxiliar de Mantenimiento Técnico de Soporte", "institucion": "INCET · La Dorada", "fechas": "2022" },
     { "titulo": "Técnico en Manejo Ambiental", "institucion": "SENA · La Dorada", "fechas": "2020" },
