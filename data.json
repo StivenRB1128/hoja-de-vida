@@ -281,6 +281,31 @@
       ]
     },
     {
+      "nombre": "Remanente Manizales",
+      "tipo": "Sitio web + panel administrativo",
+      "descripcion": "Sitio web de la iglesia Remanente Manizales con un panel de administración para que su equipo actualice el contenido sin necesidad de programar.",
+      "destacados": [
+        "Secciones de eventos, prédicas, podcast, programas, visitas y donaciones",
+        "Panel con inicio de sesión para editar textos, diseño, carrusel, eventos y pastores",
+        "Prédicas sincronizadas desde YouTube y galería conectada a Instagram",
+        "Donaciones en línea con Wompi y eventos semanales que se actualizan solos"
+      ],
+      "tecnologias": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind",
+        "Prisma",
+        "MySQL",
+        "NextAuth",
+        "Docker"
+      ],
+      "imagenes": [],
+      "link": "",
+      "lenguaje": "TypeScript",
+      "color": "#3178c6",
+      "estrellas": ""
+    },
+    {
       "nombre": "DomiControl",
       "tipo": "App móvil Android / iOS",
       "descripcion": "App nativa para llevar el control de domicilios: ingresos, costos, horas trabajadas y caja diaria, con análisis frente a una meta por hora.",
