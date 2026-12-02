@@ -1,0 +1,64 @@
+{
+  "nombre": "Tu Nombre",
+  "apellido": "Apellido",
+  "iniciales": "TN",
+  "foto": "",
+  "cargo": "Desarrollador Full Stack",
+  "ubicacion": "Medellín, Colombia",
+  "perfil": {
+    "resumen": "Desarrollador de software con X años de experiencia construyendo aplicaciones web escalables. Me apasiona escribir código limpio, aprender nuevas tecnologías y resolver problemas reales con software.",
+    "buscando": "Nuevos retos como desarrollador",
+    "estado": "disponible"
+  },
+  "contacto": [
+    { "etiqueta": "mail", "texto": "tucorreo@email.com", "url": "mailto:tucorreo@email.com" },
+    { "etiqueta": "tel", "texto": "+57 300 000 0000", "url": "" },
+    { "etiqueta": "git", "texto": "github.com/tuusuario", "url": "https://github.com/tuusuario" },
+    { "etiqueta": "in", "texto": "linkedin.com/in/tuusuario", "url": "https://linkedin.com/in/tuusuario" },
+    { "etiqueta": "web", "texto": "tuportafolio.dev", "url": "https://tuportafolio.dev" }
+  ],
+  "stack": [
+    { "nombre": "JavaScript / TS", "nivel": 90 },
+    { "nombre": "React / Next.js", "nivel": 85 },
+    { "nombre": "Node.js", "nivel": 80 },
+    { "nombre": "Python", "nivel": 70 },
+    { "nombre": "SQL", "nivel": 75 }
+  ],
+  "herramientas": ["Git", "Docker", "AWS", "PostgreSQL", "MongoDB", "Linux", "CI/CD", "REST", "GraphQL", "Jest", "Figma"],
+  "soft": ["Trabajo en equipo", "Scrum", "Comunicación", "Resolución de problemas"],
+  "idiomas": [
+    { "idioma": "Español", "nivel": "nativo" },
+    { "idioma": "Inglés", "nivel": "B2" }
+  ],
+  "experiencia": [
+    {
+      "cargo": "Desarrollador Full Stack",
+      "empresa": "Empresa Ejemplo S.A.S · Remoto",
+      "fechas": "2023 — Actual",
+      "logros": [
+        "Desarrollé y mantuve aplicaciones web usadas por más de 10.000 usuarios.",
+        "Reduje los tiempos de carga en un 40% optimizando consultas y caché.",
+        "Implementé pipelines de CI/CD que automatizaron los despliegues."
+      ],
+      "stack": ["React", "Node.js", "PostgreSQL", "AWS"]
+    },
+    {
+      "cargo": "Desarrollador Frontend",
+      "empresa": "Otra Empresa · Bogotá",
+      "fechas": "2021 — 2023",
+      "logros": [
+        "Construí interfaces responsivas a partir de diseños en Figma.",
+        "Creé una librería de componentes reutilizables para el equipo."
+      ],
+      "stack": ["TypeScript", "Vue", "Tailwind"]
+    }
+  ],
+  "proyectos": [
+    { "nombre": "app-proyecto-1", "descripcion": "Breve descripción del proyecto, qué problema resuelve y tu rol.", "lenguaje": "TypeScript", "color": "#3178c6", "estrellas": "24", "link": "" },
+    { "nombre": "api-proyecto-2", "descripcion": "Breve descripción del proyecto, qué problema resuelve y tu rol.", "lenguaje": "Python", "color": "#3572a5", "estrellas": "12", "link": "" }
+  ],
+  "educacion": [
+    { "titulo": "Ingeniería de Sistemas", "institucion": "Universidad Ejemplo", "fechas": "2016 — 2021" },
+    { "titulo": "Certificación / Curso", "institucion": "Plataforma o institución", "fechas": "2024" }
+  ]
+}
