@@ -190,8 +190,10 @@ const SCHEMA = [
   { title: 'Proyectos', type: 'list', key: 'proyectos', label: 'nombre',
     fields: [['nombre', 'Nombre del proyecto'], ['descripcion', 'Descripción', 'textarea'], ['lenguaje', 'Lenguaje principal'],
       ['color', 'Color del lenguaje', 'color'], ['estrellas', 'Estrellas (opcional)'], ['link', 'Link (repo o demo)']] },
-  { title: 'Educación y cursos', type: 'list', key: 'educacion', label: 'titulo',
-    fields: [['titulo', 'Título o curso'], ['institucion', 'Institución'], ['fechas', 'Fechas']] },
+  { title: 'Educación', type: 'list', key: 'educacion', label: 'titulo',
+    fields: [['titulo', 'Título'], ['institucion', 'Institución · ciudad'], ['fechas', 'Fechas']] },
+  { title: 'Cursos y certificaciones', type: 'list', key: 'cursos', label: 'titulo',
+    fields: [['titulo', 'Curso o certificación'], ['institucion', 'Institución'], ['fechas', 'Año']] },
 ];
 
 // ---------- Utilidades ----------

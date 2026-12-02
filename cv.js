@@ -14,6 +14,11 @@ function renderCV(d) {
   const avatar = d.foto ? `<img src="${esc(d.foto)}" alt="Foto">` : esc(ini);
   const block = (title, body, show = true) => show ? `<div class="side-block"><div class="side-title">${title}</div>${body}</div>` : '';
   const chips = a => `<div class="chips">${list(a).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>`;
+  const eduList = a => list(a).map(e => `
+      <div class="edu">
+        <div><h3>${esc(e.titulo)}</h3><p>${esc(e.institucion)}</p></div>
+        ${e.fechas ? `<span class="date">${esc(e.fechas)}</span>` : ''}
+      </div>`).join('');
   let n = 0;
   const sec = (title, body, show) => show ? `<section><h2><span class="n">${String(++n).padStart(2, '0')}.</span> ${title}</h2>${body}</section>` : '';
 
@@ -66,11 +71,8 @@ function renderCV(d) {
       </div>`;
     }).join('')}</div>`, list(d.proyectos).length)}
 
-    ${sec('educación', list(d.educacion).map(e => `
-      <div class="edu">
-        <div><h3>${esc(e.titulo)}</h3><p>${esc(e.institucion)}</p></div>
-        ${e.fechas ? `<span class="date">${esc(e.fechas)}</span>` : ''}
-      </div>`).join(''), list(d.educacion).length)}
+    ${sec('educación', eduList(d.educacion), list(d.educacion).length)}
+    ${sec('cursos_y_certificaciones', eduList(d.cursos), list(d.cursos).length)}
   </main>`;
 
   // Cuadrícula decorativa de "contribuciones" estilo GitHub
