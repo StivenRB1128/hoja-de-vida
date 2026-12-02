@@ -7,16 +7,17 @@
   "cargo": "Desarrollador de Software",
   "roles": [
     "Desarrollador de Software",
+    "Fundador de PowerPOS Pioneers",
     "Ingeniero en Informática",
     "Frontend · Backend · Bases de datos"
   ],
   "ubicacion": "Manizales, Caldas",
   "perfil": {
-    "resumen": "Ingeniero en Informática de la Universidad de Caldas y Tecnólogo en Análisis y Desarrollo de Software del SENA. Desarrollo aplicaciones web de frontend a backend: interfaces con React, Next.js y Angular (JavaScript/TypeScript), APIs con Java, PHP, Python y NestJS, y bases de datos MySQL, PostgreSQL y Oracle, usando Docker, Git, Postman y pruebas unitarias con Jest y JUnit. Cuento con experiencia en soporte técnico, mantenimiento de equipos y redes. Proactivo, analítico y ordenado, con alta orientación a logros.",
+    "resumen": "Ingeniero en Informática de la Universidad de Caldas y Tecnólogo en Análisis y Desarrollo de Software del SENA. Desarrollo aplicaciones web de frontend a backend: interfaces con React, Next.js y Angular (JavaScript/TypeScript), APIs con Java, PHP, Python y NestJS, y bases de datos MySQL, PostgreSQL y Oracle, usando Docker, Git, Postman y pruebas unitarias con Jest y JUnit. Fundador de PowerPOS Pioneers, un sistema POS multiempresa en modalidad de arriendo. Cuento con experiencia en soporte técnico, mantenimiento de equipos y redes. Proactivo, analítico y ordenado, con alta orientación a logros.",
     "buscando": "Aplicar mis conocimientos en desarrollo de software y aportar a los objetivos de la organización",
     "estado": "abierto a oportunidades",
     "parrafos": [
-      "Soy Ingeniero en Informática de la Universidad de Caldas y Tecnólogo en Análisis y Desarrollo de Software del SENA. Me enfoco en convertir ideas en aplicaciones web completas: desde la interfaz que usa la persona hasta la API y la base de datos que la sostienen.",
+      "Soy Ingeniero en Informática de la Universidad de Caldas y Tecnólogo en Análisis y Desarrollo de Software del SENA. Me enfoco en convertir ideas en aplicaciones web completas: desde la interfaz que usa la persona hasta la API y la base de datos que la sostienen. Además, soy el creador de PowerPOS Pioneers, un sistema POS multiempresa que hoy arriendo a negocios.",
       "Mi camino en la tecnología empezó en 2018 con el soporte técnico: mantenimiento de equipos, redes y atención a usuarios. Esa base me dio algo que hoy aplico en cada proyecto: entender cómo funcionan los sistemas de punta a punta y resolver problemas con calma y método.",
       "Trabajo con orden y cuidando la calidad: escribo pruebas, uso control de versiones y contenedores, y sigo formándome constantemente en desarrollo web, calidad de software y programación."
     ]
@@ -185,6 +186,27 @@
     }
   ],
   "experiencia": [
+    {
+      "cargo": "Fundador y Desarrollador Full Stack",
+      "empresa": "PowerPOS Pioneers · Emprendimiento propio",
+      "fechas": "Jun 2026 — Actual",
+      "logros": [
+        "Creé PowerPOS Pioneers, un sistema de punto de venta (POS) multiempresa que arriendo a restaurantes, supermercados y tiendas.",
+        "Desarrollé el backend con NestJS, Prisma y MySQL/PostgreSQL: autenticación JWT, roles por perfil y aislamiento de datos por empresa y por sede.",
+        "Construí el frontend web con Next.js y una aplicación de escritorio para Windows con impresión local.",
+        "Implementé POS, pantalla de cocina en tiempo real, inventario por receta, códigos de barras, compras, créditos, contabilidad y suscripciones con pagos en línea.",
+        "Despliego y mantengo la plataforma en producción, con migraciones y respaldos de la base de datos."
+      ],
+      "stack": [
+        "NestJS",
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "MySQL",
+        "Docker",
+        "Electron"
+      ]
+    },
     {
       "cargo": "Soporte Técnico en Sistemas",
       "empresa": "Corporación Jóvenes Obrando para Crear (JOC) · Puerto Bogotá, Guaduas",
@@ -406,7 +428,7 @@
     },
     {
       "anio": "2026",
-      "texto": "Ingeniero en Informática (Universidad de Caldas)"
+      "texto": "Fundé PowerPOS Pioneers y me gradué como Ingeniero en Informática"
     }
   ]
 }
