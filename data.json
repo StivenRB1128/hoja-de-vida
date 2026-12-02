@@ -299,8 +299,12 @@
         "NextAuth",
         "Docker"
       ],
-      "imagenes": [],
-      "link": "",
+      "imagenes": [
+        "img/proyectos/remanente-inicio.jpg",
+        "img/proyectos/remanente-predicas.jpg",
+        "img/proyectos/remanente-eventos.jpg"
+      ],
+      "link": "https://www.remanentemanizales.org/",
       "lenguaje": "TypeScript",
       "color": "#3178c6",
       "estrellas": ""
