@@ -273,7 +273,12 @@
       "link": "",
       "lenguaje": "TypeScript",
       "color": "#3178c6",
-      "estrellas": ""
+      "estrellas": "",
+      "imagenes": [
+        "img/proyectos/powerpos-reportes.png",
+        "img/proyectos/powerpos-pos.png",
+        "img/proyectos/powerpos-cocina.png"
+      ]
     },
     {
       "nombre": "DomiControl",
@@ -294,7 +299,8 @@
       "link": "",
       "lenguaje": "JavaScript",
       "color": "#f1e05a",
-      "estrellas": ""
+      "estrellas": "",
+      "imagenes": []
     },
     {
       "nombre": "Elecciones Colombia 2026",
@@ -313,7 +319,8 @@
       "link": "",
       "lenguaje": "Dart",
       "color": "#00b4ab",
-      "estrellas": ""
+      "estrellas": "",
+      "imagenes": []
     },
     {
       "nombre": "Landing comercial PowerPOS",
@@ -331,7 +338,10 @@
       "link": "",
       "lenguaje": "HTML",
       "color": "#e34c26",
-      "estrellas": ""
+      "estrellas": "",
+      "imagenes": [
+        "img/proyectos/landing-powerpos.png"
+      ]
     }
   ],
   "educacion": [

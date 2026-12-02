@@ -73,10 +73,11 @@
     const hover = matchMedia('(hover: hover)').matches;
     const ac = new AbortController();
     const on = (t, e, f, o = {}) => t.addEventListener(e, f, { ...o, signal: ac.signal });
-    let raf = 0, typeTimer = 0, toastTimer = 0;
+    let raf = 0, typeTimer = 0, toastTimer = 0, shotTimer = 0;
     const observers = [];
     window.__proCleanup = () => {
-      ac.abort(); cancelAnimationFrame(raf); clearTimeout(typeTimer); clearTimeout(toastTimer);
+      ac.abort(); cancelAnimationFrame(raf); clearTimeout(typeTimer); clearTimeout(toastTimer); clearInterval(shotTimer);
+      document.body.style.overflow = '';
       observers.forEach(o => o.disconnect());
       document.body.classList.remove('pro-body');
       delete window.__proCleanup;
@@ -233,7 +234,12 @@
           const techs = list(pr.tecnologias).filter(Boolean);
           const puntos = list(pr.destacados).filter(Boolean);
           const tag = url ? `a href="${esc(url)}" target="_blank" rel="noopener"` : 'div';
-          return `<div class="reveal${i === 0 ? ' p-feat' : ''}" style="--d:${(i % 2) * 110}ms"><${tag} class="p-card p-proj tilt">
+          const imgs = list(pr.imagenes).filter(Boolean);
+          const shots = imgs.length ? `<div class="p-shots" data-shots>${imgs.map((src, k) => `<img src="${esc(src)}" alt="Captura ${k + 1} de ${esc(pr.nombre)}" loading="lazy" data-zoom data-k="${k}"${k === 0 ? ' class="on"' : ''}>`).join('')}`
+            + `<span class="p-shots-hint">${svg('ext')}Ampliar</span>`
+            + (imgs.length > 1 ? `<div class="p-shots-dots">${imgs.map((_, k) => `<button type="button" data-shot="${k}" aria-label="Ver captura ${k + 1}"${k === 0 ? ' class="on"' : ''}></button>`).join('')}</div>` : '') + '</div>' : '';
+          return `<div class="reveal${i === 0 ? ' p-feat' : ''}" style="--d:${(i % 2) * 110}ms"><${tag} class="p-card p-proj tilt${imgs.length ? ' has-shots' : ''}">
+            ${shots}<div class="p-proj-body">
             <div class="p-proj-top">
               <span class="p-proj-ico">${svg(/móvil|movil|android|ios/i.test(pr.tipo || '') ? 'tel' : /sitio|landing|página/i.test(pr.tipo || '') ? 'globe' : 'folder')}</span>
               <div class="p-proj-right">${pr.tipo ? `<span class="p-proj-type">${esc(pr.tipo)}</span>` : ''}${url ? svg('ext', 'p-proj-ext') : ''}</div>
@@ -244,7 +250,7 @@
             ${techs.length ? `<div class="p-proj-techs">${techs.map(t => { const u = techIcon(t); const inv = INVERT.has(t.toLowerCase()) ? ' inv' : '';
               return `<span>${u ? `<img src="${u}" alt="" loading="lazy" class="p-ti${inv}" data-ini="${esc(initials(t))}">` : ''}${esc(t)}</span>`; }).join('')}</div>`
               : `<div class="p-proj-meta">${pr.lenguaje ? `<span><i style="background:${esc(col)}"></i>${esc(pr.lenguaje)}</span>` : ''}${pr.estrellas ? `<span>${svg('star')}${esc(pr.estrellas)}</span>` : ''}</div>`}
-          </${url ? 'a' : 'div'}></div>`;
+          </div></${url ? 'a' : 'div'}></div>`;
         }).join('')}</div>
       </section>` : ''}
 
@@ -290,7 +296,14 @@
         <p class="p-foot">© ${year} ${esc(fullName)}</p>
       </footer>
     </div>
-    <div class="p-toast" role="status"></div>`;
+    <div class="p-toast" role="status"></div>
+    <div class="p-lb" role="dialog" aria-modal="true" aria-label="Captura ampliada">
+      <img alt="">
+      <button type="button" class="p-lb-x" data-lb="close" aria-label="Cerrar">✕</button>
+      <button type="button" class="p-lb-prev" data-lb="-1" aria-label="Anterior">‹</button>
+      <button type="button" class="p-lb-next" data-lb="1" aria-label="Siguiente">›</button>
+      <p class="p-lb-cap"></p>
+    </div>`;
 
     // Íconos que no carguen: mostrar iniciales
     cv.querySelectorAll('img.p-ti').forEach(img => on(img, 'error', () => {
@@ -406,6 +419,45 @@
         el.style.setProperty('--mx', (x + 0.5) * 100 + '%'); el.style.setProperty('--my', (y + 0.5) * 100 + '%');
       });
       on(el, 'pointerleave', () => { el.style.transform = ''; });
+    });
+
+    // Galerías de capturas: cambian solas y se pueden ampliar
+    const galleries = [...cv.querySelectorAll('[data-shots]')];
+    const showShot = (g, k) => {
+      const imgs = g.querySelectorAll('img'); k = (k + imgs.length) % imgs.length;
+      imgs.forEach((im, j) => im.classList.toggle('on', j === k));
+      g.querySelectorAll('[data-shot]').forEach((b, j) => b.classList.toggle('on', j === k));
+      g.dataset.cur = k;
+    };
+    galleries.forEach(g => { g.dataset.cur = 0; on(g, 'pointerenter', () => { g.dataset.hold = 1; }); on(g, 'pointerleave', () => { delete g.dataset.hold; }); });
+    if (!calm && galleries.some(g => g.querySelectorAll('img').length > 1)) {
+      shotTimer = setInterval(() => galleries.forEach(g => {
+        if (g.querySelectorAll('img').length > 1 && !g.dataset.hold && !lb.classList.contains('open')) showShot(g, +g.dataset.cur + 1);
+      }), 3800);
+    }
+    const lb = cv.querySelector('.p-lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.p-lb-cap');
+    let lbGallery = null, lbIdx = 0;
+    const lbShow = k => {
+      const imgs = [...lbGallery.querySelectorAll('img')]; lbIdx = (k + imgs.length) % imgs.length;
+      lbImg.src = imgs[lbIdx].src; lbImg.alt = imgs[lbIdx].alt;
+      lbCap.textContent = imgs[lbIdx].alt + (imgs.length > 1 ? `  ·  ${lbIdx + 1} / ${imgs.length}` : '');
+      lb.classList.toggle('single', imgs.length < 2);
+    };
+    const lbClose = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+    on(cv, 'click', e => {
+      const dot = e.target.closest('[data-shot]');
+      if (dot) { e.preventDefault(); e.stopPropagation(); showShot(dot.closest('[data-shots]'), +dot.dataset.shot); return; }
+      const z = e.target.closest('img[data-zoom]');
+      if (z) { e.preventDefault(); lbGallery = z.closest('[data-shots]'); lbShow(+z.dataset.k); lb.classList.add('open'); document.body.style.overflow = 'hidden'; return; }
+      const b = e.target.closest('[data-lb]');
+      if (b) { b.dataset.lb === 'close' ? lbClose() : lbShow(lbIdx + +b.dataset.lb); return; }
+      if (e.target === lb) lbClose();
+    }, { capture: true });
+    on(document, 'keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') lbClose();
+      if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+      if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
     });
 
     // Antes de imprimir: mostrar todo y poner los números finales
