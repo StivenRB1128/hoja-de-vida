@@ -270,11 +270,12 @@
         "Electron",
         "GitHub Actions"
       ],
-      "link": "",
+      "link": "https://app.powerpospioneers.com/login",
       "lenguaje": "TypeScript",
       "color": "#3178c6",
       "estrellas": "",
       "imagenes": [
+        "img/proyectos/powerpos-login.jpg",
         "img/proyectos/powerpos-reportes.png",
         "img/proyectos/powerpos-pos.png",
         "img/proyectos/powerpos-cocina.png"
