@@ -1,0 +1,49 @@
+# Genera hoja-de-vida.pdf cada vez que cambia la hoja de vida
+# (también cuando se publica desde el panel), para que el botón
+# "Descargar PDF" baje el archivo directamente.
+name: Generar PDF
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - hoja-de-vida.pdf
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generar-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Servir el sitio localmente
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+
+      - name: Imprimir la hoja de vida a PDF
+        run: |
+          google-chrome --headless=new --no-sandbox --disable-gpu \
+            --no-pdf-header-footer --virtual-time-budget=15000 \
+            --print-to-pdf=hoja-de-vida.pdf "http://localhost:8000/"
+          ls -lh hoja-de-vida.pdf
+
+      - name: Guardar el PDF en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hoja-de-vida.pdf
+          if git diff --cached --quiet; then
+            echo "El PDF no cambió."
+          else
+            git commit -m "Actualizar PDF de la hoja de vida"
+            git pull --rebase origin main
+            git push
+          fi

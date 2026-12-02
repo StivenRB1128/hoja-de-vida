@@ -145,6 +145,9 @@
       return url ? `<a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(c.texto)}" aria-label="${esc(c.texto)}">${svg(k)}</a>` : '';
     }).join('');
     const year = new Date().getFullYear();
+    // PDF ya generado por GitHub Actions: se descarga directo, sin ventana de impresión
+    const pdfName = `Hoja de vida - ${fullName}.pdf`;
+    const pdfLink = `href="hoja-de-vida.pdf?v=${Date.now()}" download="${esc(pdfName)}" data-pdf`;
 
     cv.className = 'pro';
     cv.innerHTML = `
@@ -157,7 +160,7 @@
     <nav class="p-nav">
       <a class="p-logo" href="#inicio">${esc(ini)}<span>.</span></a>
       <div class="p-links">${navLinks.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</div>
-      <button class="p-btn sm primary" data-print>${svg('download')}<span>PDF</span></button>
+      <a class="p-btn sm primary" ${pdfLink}>${svg('download')}<span>PDF</span></a>
     </nav>
 
     <div class="p-wrap">
@@ -171,7 +174,7 @@
           <div class="p-cta reveal" style="--d:360ms">
             ${mailHref ? `<a class="p-btn primary" href="${esc(mailHref)}">${svg('send')}<span>Contáctame</span></a>` : ''}
             <a class="p-btn" href="#experiencia">${svg('briefcase')}<span>Ver experiencia</span></a>
-            <button class="p-btn" data-print>${svg('download')}<span>Descargar PDF</span></button>
+            <a class="p-btn" ${pdfLink}>${svg('download')}<span>Descargar PDF</span></a>
           </div>
           ${socials ? `<div class="p-socials reveal" style="--d:440ms">${socials}</div>` : ''}
         </div>
