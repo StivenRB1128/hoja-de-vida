@@ -59,46 +59,113 @@
   #toast.show{transform:translateX(-50%) translateY(0)}
   #toast.ok{border-color:var(--accent)} #toast.err{border-color:var(--red)}
   @media (max-width:900px){.wrap{grid-template-columns:1fr}#previewBox{display:none}}
+
+  /* ---------- Login ---------- */
+  #app{display:none;flex:1;flex-direction:column;min-height:0}
+  body.logged #app{display:flex}
+  body.logged #auth{display:none}
+  #auth{flex:1;display:grid;place-items:center;padding:20px;overflow-y:auto;
+    background:radial-gradient(circle at 20% 10%,rgba(88,166,255,.12),transparent 40%),radial-gradient(circle at 80% 90%,rgba(46,160,67,.12),transparent 40%)}
+  .card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .card .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel2);align-items:center}
+  .card .bar span{width:11px;height:11px;border-radius:50%}
+  .card .bar span:nth-child(1){background:#ff5f57}.card .bar span:nth-child(2){background:#febc2e}.card .bar span:nth-child(3){background:#28c840}
+  .card .bar em{margin-left:10px;font:500 11px var(--mono);color:var(--muted);font-style:normal}
+  .card form{padding:22px}
+  .card h2{font:700 18px var(--mono);margin-bottom:4px}
+  .card h2 b{color:var(--accent)}
+  .card .sub{font-size:12.5px;color:var(--muted);margin-bottom:18px;line-height:1.5}
+  .card button[type=submit]{width:100%;justify-content:center;padding:11px;font-size:14px;margin-top:6px}
+  .err{color:var(--red);font:500 12px var(--mono);min-height:16px;margin-top:10px}
+  .steps{font-size:12px;color:var(--muted);line-height:1.6;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 28px;margin-bottom:12px}
+  .steps a{color:var(--blue)}
+  .hidden{display:none!important}
 </style>
 </head>
 <body>
+<!-- ================= LOGIN ================= -->
+<div id="auth">
+  <div class="card">
+    <div class="bar"><span></span><span></span><span></span><em>~/hoja-de-vida/admin</em></div>
+
+    <form id="loginForm" class="hidden">
+      <h2><b>$</b> sudo login</h2>
+      <p class="sub">Ingresa para editar tu hoja de vida.</p>
+      <label class="f"><span>usuario</span><input id="lUser" autocomplete="username" required></label>
+      <label class="f"><span>contraseña</span><input id="lPass" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primary">Entrar →</button>
+      <div class="err" id="lErr"></div>
+    </form>
+
+    <form id="setupForm" class="hidden">
+      <h2><b>$</b> init --acceso</h2>
+      <p class="sub">Primera vez: crea tu usuario y contraseña. Esto se hace una sola vez.</p>
+      <label class="f"><span>usuario</span><input id="sUser" autocomplete="username" required></label>
+      <div class="row">
+        <label class="f"><span>contraseña (mín. 10)</span><input id="sPass" type="password" autocomplete="new-password" minlength="10" required></label>
+        <label class="f"><span>repetir contraseña</span><input id="sPass2" type="password" autocomplete="new-password" required></label>
+      </div>
+      <ol class="steps">
+        <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a></li>
+        <li><i>Repository access</i>: solo el repositorio de tu hoja de vida</li>
+        <li><i>Permissions</i> → <b>Contents: Read and write</b></li>
+        <li>Genera el token y pégalo aquí abajo</li>
+      </ol>
+      <label class="f"><span>token de GitHub</span><input id="sToken" type="password" autocomplete="off" placeholder="github_pat_..." required></label>
+      <div class="row">
+        <label class="f"><span>usuario/org de GitHub</span><input id="sOwner" required></label>
+        <label class="f"><span>repositorio</span><input id="sRepo" required></label>
+      </div>
+      <button type="submit" class="primary">Crear acceso</button>
+      <div class="err" id="sErr"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= PANEL ================= -->
+<div id="app">
 <header>
   <h1><b>$</b> panel / hoja-de-vida</h1>
   <span class="status" id="status">Sin cambios</span>
-  <button id="btnPublish" class="primary">🚀 Publicar en GitHub</button>
+  <button id="btnPublish" class="primary">🚀 Publicar</button>
   <button id="btnDownload">⬇ data.json</button>
   <label class="btn">⬆ Cargar<input type="file" id="importFile" accept=".json,application/json" hidden></label>
   <button id="btnDiscard" class="danger">↺ Descartar</button>
   <a class="btn" href="./" target="_blank">Ver sitio ↗</a>
+  <button id="btnAccess" title="Cambiar usuario, contraseña o token">⚙</button>
+  <button id="btnLogout">Salir</button>
 </header>
 
 <div class="wrap">
   <div id="editor"></div>
   <div id="previewBox"><div id="previewScale"><iframe id="preview" src="index.html?preview=1" title="Vista previa"></iframe></div></div>
 </div>
+</div>
 
-<dialog id="ghDialog">
-  <h2>Publicar en GitHub</h2>
-  <p class="hint">Los cambios se guardan como un commit en <code>data.json</code> de tu repositorio. GitHub Pages actualiza el sitio en 1 o 2 minutos.</p>
-  <div class="row">
-    <label class="f"><span>Usuario / organización</span><input id="ghOwner"></label>
-    <label class="f"><span>Repositorio</span><input id="ghRepo"></label>
-  </div>
-  <label class="f"><span>Rama</span><input id="ghBranch" value="main"></label>
-  <label class="f"><span>Token de GitHub (fine-grained, permiso Contents: Read and write)</span><input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_..."></label>
-  <label class="check"><input type="checkbox" id="ghRemember"> Recordar el token en este navegador</label>
-  <div class="actions">
-    <button id="ghCancel">Cancelar</button>
-    <button id="ghGo" class="primary">Publicar</button>
-  </div>
+<dialog id="accessDialog">
+  <form method="dialog" id="accessForm">
+    <h2>Cambiar acceso</h2>
+    <p class="hint">Deja la contraseña o el token en blanco si no los quieres cambiar.</p>
+    <label class="f"><span>usuario</span><input id="aUser" autocomplete="username" required></label>
+    <div class="row">
+      <label class="f"><span>nueva contraseña</span><input id="aPass" type="password" autocomplete="new-password"></label>
+      <label class="f"><span>repetir</span><input id="aPass2" type="password" autocomplete="new-password"></label>
+    </div>
+    <label class="f"><span>contraseña actual (obligatoria)</span><input id="aCur" type="password" autocomplete="current-password" required></label>
+    <label class="f"><span>nuevo token (opcional)</span><input id="aToken" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+    <div class="err" id="aErr"></div>
+    <div class="actions">
+      <button type="button" id="aCancel">Cancelar</button>
+      <button type="submit" id="aSave" class="primary">Guardar</button>
+    </div>
+  </form>
 </dialog>
 
 <div id="toast"></div>
 
 <script>
 const DRAFT_KEY = 'cv_borrador';
-const GH_KEY = 'cv_github';
-let data = {}, original = '';
+let data = {}, original = '{}';
 
 // ---------- Estructura del formulario ----------
 const SCHEMA = [
@@ -261,9 +328,7 @@ function changed() {
 // ---------- Cargar ----------
 async function load() {
   try {
-    const r = await fetch('data.json', { cache: 'no-store' });
-    if (!r.ok) throw new Error(r.status);
-    const server = await r.json();
+    const server = JSON.parse(await readRepoFile('data.json') || '{}');
     original = JSON.stringify(server);
     const draft = localStorage.getItem(DRAFT_KEY);
     data = draft ? JSON.parse(draft) : server;
@@ -294,67 +359,188 @@ $('#btnDiscard').onclick = () => {
   localStorage.removeItem(DRAFT_KEY); data = JSON.parse(original || '{}'); buildEditor(); changed();
 };
 
-// ---------- Publicar en GitHub ----------
-function ghConfig() {
-  const saved = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
-  const host = location.hostname.endsWith('.github.io');
-  return {
-    owner: saved.owner || (host ? location.hostname.split('.')[0] : ''),
-    repo: saved.repo || (host ? (location.pathname.split('/')[1] || location.hostname) : ''),
-    branch: saved.branch || 'main',
-    token: saved.token || sessionStorage.getItem('cv_token') || '',
-    remember: !!saved.token,
-  };
-}
-$('#btnPublish').onclick = () => {
-  const c = ghConfig();
-  $('#ghOwner').value = c.owner; $('#ghRepo').value = c.repo; $('#ghBranch').value = c.branch;
-  $('#ghToken').value = c.token; $('#ghRemember').checked = c.remember;
-  $('#ghDialog').showModal();
-};
-$('#ghCancel').onclick = () => $('#ghDialog').close();
+// ---------- Repositorio en GitHub ----------
+const SESSION_KEY = 'cv_sesion', REPO_KEY = 'cv_repo';
+let session = null;   // { user, token, owner, repo, branch } — solo mientras la pestaña esté abierta
+let authFile = null;  // contenido de auth.json (token cifrado)
+const onPages = location.hostname.endsWith('.github.io');
+const lastRepo = JSON.parse(localStorage.getItem(REPO_KEY) || '{}');
+const guessOwner = onPages ? location.hostname.split('.')[0] : (lastRepo.owner || '');
+const guessRepo = onPages ? (location.pathname.split('/')[1] || location.hostname) : (lastRepo.repo || '');
+const apiUrl = (o, r, path) => `https://api.github.com/repos/${encodeURIComponent(o)}/${encodeURIComponent(r)}/contents/${path}`;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function b64(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(bin);
 }
+const bytesToB64 = b => { let s = ''; b.forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+const b64ToBytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
-$('#ghGo').onclick = async () => {
-  const owner = $('#ghOwner').value.trim(), repo = $('#ghRepo').value.trim(), branch = $('#ghBranch').value.trim() || 'main';
-  const token = $('#ghToken').value.trim(), remember = $('#ghRemember').checked;
-  if (!owner || !repo || !token) return toast('Completa usuario, repositorio y token.', 'err');
-  localStorage.setItem(GH_KEY, JSON.stringify({ owner, repo, branch, token: remember ? token : '' }));
-  sessionStorage.setItem('cv_token', token);
+// Lee un archivo del repositorio. Usa la API de GitHub (sin caché) para ver siempre la última versión.
+async function readRepoFile(path) {
+  const owner = session?.owner || guessOwner, repo = session?.repo || guessRepo, branch = session?.branch || 'main';
+  let r;
+  if (owner && repo) {
+    const headers = { Accept: 'application/vnd.github.raw+json' };
+    if (session?.token) headers.Authorization = `Bearer ${session.token}`;
+    r = await fetch(`${apiUrl(owner, repo, path)}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' }).catch(() => null);
+    if (!r || (!r.ok && r.status !== 404)) r = await fetch(path, { cache: 'no-store' }); // si la API falla, usa la copia del sitio
+  } else {
+    r = await fetch(path, { cache: 'no-store' });
+  }
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`Error ${r.status} leyendo ${path}`);
+  return r.text();
+}
 
-  const api = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data.json`;
-  const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
-  $('#ghGo').disabled = true; $('#ghGo').textContent = 'Publicando…';
+async function writeRepoFile(path, text, message, s = session) {
+  const url = apiUrl(s.owner, s.repo, path);
+  const headers = { Authorization: `Bearer ${s.token}`, Accept: 'application/vnd.github+json' };
+  let sha;
+  const cur = await fetch(`${url}?ref=${encodeURIComponent(s.branch)}`, { headers, cache: 'no-store' });
+  if (cur.ok) sha = (await cur.json()).sha;
+  else if (cur.status === 401) throw new Error('El token de GitHub no es válido o expiró.');
+  else if (cur.status !== 404) throw new Error(`GitHub respondió ${cur.status}.`);
+  const put = await fetch(url, { method: 'PUT', headers, body: JSON.stringify({ message, content: b64(text), branch: s.branch, ...(sha ? { sha } : {}) }) });
+  if (!put.ok) {
+    const err = await put.json().catch(() => ({}));
+    throw new Error(put.status === 401 ? 'El token de GitHub no es válido o expiró.'
+      : put.status === 403 || put.status === 404 ? 'El token no tiene permiso de escritura en ese repositorio.'
+      : (err.message || `Error ${put.status}`));
+  }
+}
+
+// ---------- Cifrado del token (AES-GCM con clave derivada de usuario + contraseña) ----------
+const ITER = 600000;
+async function deriveKey(user, pass, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(user.trim().toLowerCase() + '\n' + pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: Math.max(iter, 100000), hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function seal(user, pass, secret, repoInfo) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(user, pass, salt, ITER);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(secret))));
+  return { version: 1, kdf: 'PBKDF2-SHA256', iterations: ITER, salt: bytesToB64(salt), iv: bytesToB64(iv), data: bytesToB64(ct), ...repoInfo };
+}
+async function unseal(auth, user, pass) {
+  const key = await deriveKey(user, pass, b64ToBytes(auth.salt), auth.iterations);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(auth.iv) }, key, b64ToBytes(auth.data));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+// ---------- Login ----------
+function busy(btn, text) { btn._t = btn._t || btn.textContent; btn.disabled = !!text; btn.textContent = text || btn._t; }
+
+function enterApp() {
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  localStorage.setItem(REPO_KEY, JSON.stringify({ owner: session.owner, repo: session.repo }));
+  document.body.classList.add('logged');
+  load();
+}
+
+async function start() {
+  const saved = sessionStorage.getItem(SESSION_KEY);
+  if (saved) { session = JSON.parse(saved); return enterApp(); }
+  if (!crypto?.subtle) { $('#loginForm').classList.remove('hidden'); $('#lErr').textContent = 'Abre el panel por https (GitHub Pages).'; return; }
   try {
-    let sha;
-    const cur = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
-    if (cur.ok) sha = (await cur.json()).sha;
-    else if (cur.status === 401) throw new Error('El token no es válido o expiró.');
-    else if (cur.status !== 404) throw new Error(`GitHub respondió ${cur.status} al leer el archivo.`);
-    const body = JSON.stringify(data, null, 2) + '\n';
-    const put = await fetch(api, { method: 'PUT', headers, body: JSON.stringify({
-      message: 'Actualizar hoja de vida desde el panel', content: b64(body), branch, ...(sha ? { sha } : {}) }) });
-    if (!put.ok) {
-      const err = await put.json().catch(() => ({}));
-      throw new Error(put.status === 403 || put.status === 404
-        ? 'El token no tiene permiso de escritura en ese repositorio.' : (err.message || `Error ${put.status}`));
-    }
+    const t = await readRepoFile('auth.json');
+    authFile = t ? JSON.parse(t) : null;
+  } catch (e) {
+    $('#loginForm').classList.remove('hidden'); $('#lErr').textContent = 'No se pudo verificar el acceso: ' + e.message; return;
+  }
+  if (authFile) {
+    $('#loginForm').classList.remove('hidden'); $('#lUser').focus();
+  } else {
+    $('#setupForm').classList.remove('hidden');
+    $('#sOwner').value = guessOwner; $('#sRepo').value = guessRepo; $('#sUser').focus();
+  }
+}
+
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('[type=submit]'); busy(btn, 'Verificando…'); $('#lErr').textContent = '';
+  try {
+    const user = $('#lUser').value.trim();
+    const secret = await unseal(authFile, user, $('#lPass').value);
+    session = { user, token: secret.token, owner: authFile.owner, repo: authFile.repo, branch: authFile.branch || 'main' };
+    $('#lPass').value = '';
+    enterApp();
+  } catch {
+    await sleep(700);
+    $('#lErr').textContent = '✗ Usuario o contraseña incorrectos';
+    $('#lPass').select();
+  } finally { busy(btn); }
+};
+
+$('#setupForm').onsubmit = async e => {
+  e.preventDefault();
+  const user = $('#sUser').value.trim(), pass = $('#sPass').value, token = $('#sToken').value.trim();
+  const owner = $('#sOwner').value.trim(), repo = $('#sRepo').value.trim();
+  const err = m => $('#sErr').textContent = '✗ ' + m;
+  if (pass.length < 10) return err('La contraseña debe tener al menos 10 caracteres.');
+  if (pass !== $('#sPass2').value) return err('Las contraseñas no coinciden.');
+  const btn = e.target.querySelector('[type=submit]'); busy(btn, 'Creando acceso…'); $('#sErr').textContent = '';
+  try {
+    const s = { user, token, owner, repo, branch: 'main' };
+    const auth = await seal(user, pass, { token }, { owner, repo, branch: 'main' });
+    await writeRepoFile('auth.json', JSON.stringify(auth, null, 2) + '\n', 'Configurar acceso al panel', s);
+    session = s; authFile = auth;
+    e.target.reset();
+    enterApp();
+    toast('✅ Acceso creado. La próxima vez solo usas tu usuario y contraseña.', 'ok');
+  } catch (ex) { err(ex.message); }
+  finally { busy(btn); }
+};
+
+$('#btnLogout').onclick = () => {
+  if (JSON.stringify(data) !== original && !confirm('Tienes cambios sin publicar (quedan como borrador en este navegador). ¿Salir de todas formas?')) return;
+  sessionStorage.removeItem(SESSION_KEY);
+  original = JSON.stringify(data); // evita el aviso de "salir de la página"
+  location.reload();
+};
+
+// ---------- Cambiar usuario / contraseña / token ----------
+$('#btnAccess').onclick = () => {
+  $('#accessForm').reset(); $('#aErr').textContent = ''; $('#aUser').value = session.user || '';
+  $('#accessDialog').showModal();
+};
+$('#aCancel').onclick = () => $('#accessDialog').close();
+$('#accessForm').onsubmit = async e => {
+  e.preventDefault();
+  const err = m => $('#aErr').textContent = '✗ ' + m;
+  const user = $('#aUser').value.trim(), np = $('#aPass').value, cur = $('#aCur').value;
+  if (np && np.length < 10) return err('La nueva contraseña debe tener al menos 10 caracteres.');
+  if (np !== $('#aPass2').value) return err('Las contraseñas nuevas no coinciden.');
+  const btn = $('#aSave'); busy(btn, 'Guardando…'); $('#aErr').textContent = '';
+  try {
+    const current = JSON.parse(await readRepoFile('auth.json') || 'null');
+    try { await unseal(current, session.user, cur); } catch { throw new Error('La contraseña actual no es correcta.'); }
+    const s = { ...session, user, token: $('#aToken').value.trim() || session.token };
+    const auth = await seal(user, np || cur, { token: s.token }, { owner: s.owner, repo: s.repo, branch: s.branch });
+    await writeRepoFile('auth.json', JSON.stringify(auth, null, 2) + '\n', 'Actualizar acceso al panel', s);
+    session = s; sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    $('#accessDialog').close();
+    toast('✅ Acceso actualizado.', 'ok');
+  } catch (ex) { err(ex.message); }
+  finally { busy(btn); }
+};
+
+// ---------- Publicar ----------
+$('#btnPublish').onclick = async () => {
+  const btn = $('#btnPublish'); busy(btn, 'Publicando…');
+  try {
+    await writeRepoFile('data.json', JSON.stringify(data, null, 2) + '\n', 'Actualizar hoja de vida desde el panel');
     original = JSON.stringify(data); changed();
-    $('#ghDialog').close();
     toast('✅ Publicado. El sitio se actualiza en 1 o 2 minutos.', 'ok');
   } catch (e) {
     toast('No se pudo publicar: ' + e.message, 'err');
-  } finally {
-    $('#ghGo').disabled = false; $('#ghGo').textContent = 'Publicar';
-  }
+  } finally { busy(btn); }
 };
 
-load();
+start();
 </script>
 </body>
 </html>
