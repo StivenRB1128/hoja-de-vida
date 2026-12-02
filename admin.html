@@ -138,7 +138,7 @@
 
 <div class="wrap">
   <div id="editor"></div>
-  <div id="previewBox"><div id="previewScale"><iframe id="preview" src="index.html?preview=1&v=6" title="Vista previa"></iframe></div></div>
+  <div id="previewBox"><div id="previewScale"><iframe id="preview" src="index.html?preview=1&v=7" title="Vista previa"></iframe></div></div>
 </div>
 </div>
 
@@ -200,8 +200,11 @@ const SCHEMA = [
     fields: [['cargo', 'Cargo'], ['empresa', 'Empresa · ciudad o modalidad'], ['fechas', 'Fechas (ej. 2023 — Actual)'],
       ['logros', 'Logros / funciones (uno por línea)', 'lines'], ['stack', 'Tecnologías usadas (separadas por comas)', 'tags']] },
   { title: 'Proyectos', type: 'list', key: 'proyectos', label: 'nombre',
-    fields: [['nombre', 'Nombre del proyecto'], ['descripcion', 'Descripción', 'textarea'], ['lenguaje', 'Lenguaje principal'],
-      ['color', 'Color del lenguaje', 'color'], ['estrellas', 'Estrellas (opcional)'], ['link', 'Link (repo o demo)']] },
+    hint: 'El primero de la lista sale destacado y más grande. Usa las flechas para cambiar el orden.',
+    fields: [['nombre', 'Nombre del proyecto'], ['tipo', 'Tipo (ej. App móvil Android / iOS, Plataforma web)'], ['descripcion', 'Descripción', 'textarea'],
+      ['destacados', 'Puntos destacados (uno por línea)', 'lines'], ['tecnologias', 'Tecnologías (separadas por comas)', 'tags'],
+      ['link', 'Link (repo, demo o descarga; opcional)'], ['lenguaje', 'Lenguaje principal (otros diseños)'],
+      ['color', 'Color del lenguaje (otros diseños)', 'color'], ['estrellas', 'Estrellas (opcional)']] },
   { title: 'Educación', type: 'list', key: 'educacion', label: 'titulo',
     fields: [['titulo', 'Título'], ['institucion', 'Institución · ciudad'], ['fechas', 'Fechas']] },
   { title: 'Cursos y certificaciones', type: 'list', key: 'cursos', label: 'titulo',

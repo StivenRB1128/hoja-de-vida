@@ -16,9 +16,10 @@
     oracle: 'oracle/oracle-original', mongodb: 'mongodb/mongodb-original', sqlite: 'sqlite/sqlite-original', redis: 'redis/redis-original',
     docker: 'docker/docker-original', git: 'git/git-original', github: 'github/github-original', postman: 'postman/postman-original',
     jest: 'jest/jest-plain', junit: 'junit/junit-original', linux: 'linux/linux-original', figma: 'figma/figma-original',
-    firebase: 'firebase/firebase-original', aws: 'amazonwebservices/amazonwebservices-original-wordmark', kotlin: 'kotlin/kotlin-original',
+    firebase: 'firebase/firebase-original', flutter: 'flutter/flutter-original', dart: 'dart/dart-original',
+    'react native': 'react/react-original', expo: 'expo/expo-original', prisma: 'prisma/prisma-original', electron: 'electron/electron-original', aws: 'amazonwebservices/amazonwebservices-original-wordmark', kotlin: 'kotlin/kotlin-original',
   };
-  const INVERT = new Set(['next.js', 'nextjs', 'github', 'express', 'flask']);
+  const INVERT = new Set(['next.js', 'nextjs', 'github', 'express', 'flask', 'expo', 'prisma']);
   const techIcon = name => { const p = TECH[String(name).trim().toLowerCase()]; return p ? DEVICON + p + '.svg' : ''; };
   const initials = name => String(name).replace(/[^A-Za-z0-9#+ ]/g, ' ').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '•';
 
@@ -115,6 +116,7 @@
     }).join('');
 
     const stats = [
+      [list(d.proyectos).length, 'Proyectos desarrollados', 'folder'],
       [stack.length, 'Tecnologías que manejo', 'code'],
       [list(d.educacion).length, 'Títulos académicos', 'cap'],
       [list(d.cursos).length, 'Cursos y certificaciones', 'award'],
@@ -136,7 +138,7 @@
 
     let n = 0;
     const head =(kicker, title, sub = '') => `<div class="p-head reveal"><span class="p-kicker">${String(++n).padStart(2, '0')} // ${kicker}</span><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>`;
-    const navLinks = [['sobre-mi', 'Sobre mí'], ['stack', 'Stack'], ['experiencia', 'Experiencia'], hasProj && ['proyectos', 'Proyectos'], ['formacion', 'Formación'], ['contacto', 'Contacto']].filter(Boolean);
+    const navLinks = [['sobre-mi', 'Sobre mí'], ['stack', 'Stack'], hasProj && ['proyectos', 'Proyectos'], ['experiencia', 'Experiencia'], ['formacion', 'Formación'], ['contacto', 'Contacto']].filter(Boolean);
     const socials = contacts.map(c => {
       const k = contactKind(c), url = safeUrl(c.url);
       return url ? `<a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(c.texto)}" aria-label="${esc(c.texto)}">${svg(k)}</a>` : '';
@@ -223,6 +225,29 @@
         ${list(d.herramientas).length ? `<div class="p-also reveal"><span>${svg('tools')}También:</span>${list(d.herramientas).map(h => `<span class="p-pill">${esc(h)}</span>`).join('')}</div>` : ''}
       </section>` : ''}
 
+      ${hasProj ? `<section id="proyectos" class="p-sec" data-sec>
+        ${head('proyectos', 'Cosas que he <span class="p-hl">construido</span>', 'Aplicaciones web, móviles y de escritorio que he desarrollado.')}
+        <div class="p-projects">${list(d.proyectos).map((pr, i) => {
+          const url = safeUrl(pr.link);
+          const col = /^#[0-9a-f]{3,8}$/i.test(pr.color || '') ? pr.color : '#22d3ee';
+          const techs = list(pr.tecnologias).filter(Boolean);
+          const puntos = list(pr.destacados).filter(Boolean);
+          const tag = url ? `a href="${esc(url)}" target="_blank" rel="noopener"` : 'div';
+          return `<div class="reveal${i === 0 ? ' p-feat' : ''}" style="--d:${(i % 2) * 110}ms"><${tag} class="p-card p-proj tilt">
+            <div class="p-proj-top">
+              <span class="p-proj-ico">${svg(/móvil|movil|android|ios/i.test(pr.tipo || '') ? 'tel' : /sitio|landing|página/i.test(pr.tipo || '') ? 'globe' : 'folder')}</span>
+              <div class="p-proj-right">${pr.tipo ? `<span class="p-proj-type">${esc(pr.tipo)}</span>` : ''}${url ? svg('ext', 'p-proj-ext') : ''}</div>
+            </div>
+            <h3>${esc(pr.nombre)}</h3>
+            ${pr.descripcion ? `<p>${esc(pr.descripcion)}</p>` : ''}
+            ${puntos.length ? `<ul class="p-proj-list">${puntos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+            ${techs.length ? `<div class="p-proj-techs">${techs.map(t => { const u = techIcon(t); const inv = INVERT.has(t.toLowerCase()) ? ' inv' : '';
+              return `<span>${u ? `<img src="${u}" alt="" loading="lazy" class="p-ti${inv}" data-ini="${esc(initials(t))}">` : ''}${esc(t)}</span>`; }).join('')}</div>`
+              : `<div class="p-proj-meta">${pr.lenguaje ? `<span><i style="background:${esc(col)}"></i>${esc(pr.lenguaje)}</span>` : ''}${pr.estrellas ? `<span>${svg('star')}${esc(pr.estrellas)}</span>` : ''}</div>`}
+          </${url ? 'a' : 'div'}></div>`;
+        }).join('')}</div>
+      </section>` : ''}
+
       ${list(d.experiencia).length ? `<section id="experiencia" class="p-sec" data-sec>
         ${head('experiencia', 'Dónde he <span class="p-hl">trabajado</span>')}
         <div class="p-timeline">
@@ -237,19 +262,6 @@
         </div>
       </section>` : ''}
 
-      ${hasProj ? `<section id="proyectos" class="p-sec" data-sec>
-        ${head('proyectos', 'Cosas que he <span class="p-hl">construido</span>')}
-        <div class="p-projects">${list(d.proyectos).map((pr, i) => {
-          const url = safeUrl(pr.link);
-          const col = /^#[0-9a-f]{3,8}$/i.test(pr.color || '') ? pr.color : '#22d3ee';
-          return `<div class="reveal" style="--d:${i * 90}ms"><${url ? `a href="${esc(url)}" target="_blank" rel="noopener"` : 'div'} class="p-card p-proj tilt">
-            <div class="p-proj-top">${svg('folder', 'p-proj-ico')}${url ? svg('ext', 'p-proj-ext') : ''}</div>
-            <h3>${esc(pr.nombre)}</h3>
-            ${pr.descripcion ? `<p>${esc(pr.descripcion)}</p>` : ''}
-            <div class="p-proj-meta">${pr.lenguaje ? `<span><i style="background:${esc(col)}"></i>${esc(pr.lenguaje)}</span>` : ''}${pr.estrellas ? `<span>${svg('star')}${esc(pr.estrellas)}</span>` : ''}</div>
-          </${url ? 'a' : 'div'}></div>`;
-        }).join('')}</div>
-      </section>` : ''}
 
       ${list(d.educacion).length || list(d.cursos).length ? `<section id="formacion" class="p-sec" data-sec>
         ${head('formación', 'Educación y <span class="p-hl">certificaciones</span>')}
