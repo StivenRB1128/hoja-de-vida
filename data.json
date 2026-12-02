@@ -6,39 +6,112 @@
   "cargo": "Desarrollador de Software",
   "ubicacion": "Manizales, Caldas",
   "perfil": {
-    "resumen": "Ingeniero en Informática de la Universidad de Caldas (grado en diciembre de 2026) y Tecnólogo en Análisis y Desarrollo de Software del SENA. Desarrollo aplicaciones web de frontend a backend: interfaces con React, Next.js y Angular (JavaScript/TypeScript), APIs con Java, PHP, Python y NestJS, y bases de datos MySQL, PostgreSQL y Oracle, usando Docker, Git, Postman y pruebas unitarias con Jest y JUnit. Cuento con experiencia en soporte técnico, mantenimiento de equipos y redes. Proactivo, analítico y ordenado, con alta orientación a logros.",
+    "resumen": "Tecnólogo en Análisis y Desarrollo de Software (SENA) y estudiante de 8.º semestre de Ingeniería en Informática en la Universidad de Caldas. Desarrollo aplicaciones web de frontend a backend con JavaScript, TypeScript, React, Next.js, Angular y NestJS, además de Java, PHP y Python, y trabajo con bases de datos MySQL, PostgreSQL y Oracle. Cuento con experiencia en soporte técnico, mantenimiento de equipos y redes. Proactivo, analítico y ordenado, con alta orientación a logros.",
     "buscando": "Aplicar mis conocimientos en desarrollo de software y aportar a los objetivos de la organización",
     "estado": "abierto a oportunidades"
   },
   "contacto": [
-    { "etiqueta": "mail", "texto": "jestiben1128@gmail.com", "url": "mailto:jestiben1128@gmail.com" },
-    { "etiqueta": "tel", "texto": "324 983 1975", "url": "tel:+573249831975" }
+    {
+      "etiqueta": "mail",
+      "texto": "jestiben1128@gmail.com",
+      "url": "mailto:jestiben1128@gmail.com"
+    },
+    {
+      "etiqueta": "tel",
+      "texto": "324 983 1975",
+      "url": "tel:+573249831975"
+    }
   ],
   "stack": [
-    { "nombre": "JavaScript", "grupo": "Frontend", "nivel": "" },
-    { "nombre": "TypeScript", "grupo": "Frontend", "nivel": "" },
-    { "nombre": "React", "grupo": "Frontend", "nivel": "" },
-    { "nombre": "Next.js", "grupo": "Frontend", "nivel": "" },
-    { "nombre": "Angular", "grupo": "Frontend", "nivel": "" },
-    { "nombre": "CSS", "grupo": "Frontend", "nivel": "" },
-    { "nombre": "Java", "grupo": "Backend", "nivel": "" },
-    { "nombre": "PHP", "grupo": "Backend", "nivel": "" },
-    { "nombre": "Python", "grupo": "Backend", "nivel": "" },
-    { "nombre": "NestJS", "grupo": "Backend", "nivel": "" },
-    { "nombre": "MySQL", "grupo": "Bases de datos", "nivel": "" },
-    { "nombre": "PostgreSQL", "grupo": "Bases de datos", "nivel": "" },
-    { "nombre": "Oracle", "grupo": "Bases de datos", "nivel": "" },
-    { "nombre": "Docker", "grupo": "DevOps y testing", "nivel": "" },
-    { "nombre": "Git", "grupo": "DevOps y testing", "nivel": "" },
-    { "nombre": "Postman", "grupo": "DevOps y testing", "nivel": "" },
-    { "nombre": "Jest", "grupo": "DevOps y testing", "nivel": "" },
-    { "nombre": "JUnit", "grupo": "DevOps y testing", "nivel": "" }
+    {
+      "nombre": "JavaScript",
+      "grupo": "Lenguajes",
+      "nivel": ""
+    },
+    {
+      "nombre": "TypeScript",
+      "grupo": "Lenguajes",
+      "nivel": ""
+    },
+    {
+      "nombre": "Java",
+      "grupo": "Lenguajes",
+      "nivel": ""
+    },
+    {
+      "nombre": "PHP",
+      "grupo": "Lenguajes",
+      "nivel": ""
+    },
+    {
+      "nombre": "Python",
+      "grupo": "Lenguajes",
+      "nivel": ""
+    },
+    {
+      "nombre": "React",
+      "grupo": "Frontend",
+      "nivel": ""
+    },
+    {
+      "nombre": "Next.js",
+      "grupo": "Frontend",
+      "nivel": ""
+    },
+    {
+      "nombre": "Angular",
+      "grupo": "Frontend",
+      "nivel": ""
+    },
+    {
+      "nombre": "CSS",
+      "grupo": "Frontend",
+      "nivel": ""
+    },
+    {
+      "nombre": "NestJS",
+      "grupo": "Backend",
+      "nivel": ""
+    },
+    {
+      "nombre": "MySQL",
+      "grupo": "Bases de datos",
+      "nivel": ""
+    },
+    {
+      "nombre": "PostgreSQL",
+      "grupo": "Bases de datos",
+      "nivel": ""
+    },
+    {
+      "nombre": "Oracle",
+      "grupo": "Bases de datos",
+      "nivel": ""
+    }
   ],
-  "herramientas": ["Calidad de software", "Soporte técnico", "Mantenimiento de equipos", "Redes"],
-  "soft": ["Proactividad", "Pensamiento analítico", "Orientación a logros", "Organización", "Relaciones interpersonales", "Conciliación"],
+  "herramientas": [
+    "Calidad de software",
+    "Soporte técnico",
+    "Mantenimiento de equipos",
+    "Redes"
+  ],
+  "soft": [
+    "Proactividad",
+    "Pensamiento analítico",
+    "Orientación a logros",
+    "Organización",
+    "Relaciones interpersonales",
+    "Conciliación"
+  ],
   "idiomas": [
-    { "idioma": "Español", "nivel": "nativo" },
-    { "idioma": "Inglés", "nivel": "pre-intermedio" }
+    {
+      "idioma": "Español",
+      "nivel": "nativo"
+    },
+    {
+      "idioma": "Inglés",
+      "nivel": "pre-intermedio"
+    }
   ],
   "experiencia": [
     {
@@ -48,7 +121,11 @@
       "logros": [
         "Mantenimiento de equipos de cómputo y redes en las diferentes dependencias de la corporación."
       ],
-      "stack": ["Redes", "Hardware", "Soporte"]
+      "stack": [
+        "Redes",
+        "Hardware",
+        "Soporte"
+      ]
     },
     {
       "cargo": "Auxiliar de Sistemas",
@@ -60,22 +137,66 @@
         "Instalación de software y capacitación a los clientes en su uso.",
         "Redacción de documentos."
       ],
-      "stack": ["Soporte remoto", "Hardware", "Software"]
+      "stack": [
+        "Soporte remoto",
+        "Hardware",
+        "Software"
+      ]
     }
   ],
   "proyectos": [],
   "educacion": [
-    { "titulo": "Ingeniería en Informática", "institucion": "Universidad de Caldas · Manizales — grado el 11 de diciembre de 2026", "fechas": "Dic 2026" },
-    { "titulo": "Tecnólogo en Análisis y Desarrollo de Software", "institucion": "SENA · La Dorada", "fechas": "2025" },
-    { "titulo": "Técnico Laboral en Auxiliar de Mantenimiento Técnico de Soporte", "institucion": "INCET · La Dorada", "fechas": "2022" },
-    { "titulo": "Técnico en Manejo Ambiental", "institucion": "SENA · La Dorada", "fechas": "2020" },
-    { "titulo": "Bachiller Académico — Profundización en Ciencias Naturales", "institucion": "I.E. Marco Fidel Suárez · La Dorada", "fechas": "2020" }
+    {
+      "titulo": "Ingeniería en Informática",
+      "institucion": "Universidad de Caldas · Manizales ",
+      "fechas": "Terminado"
+    },
+    {
+      "titulo": "Tecnólogo en Análisis y Desarrollo de Software",
+      "institucion": "SENA · La Dorada",
+      "fechas": "2025"
+    },
+    {
+      "titulo": "Técnico Laboral en Auxiliar de Mantenimiento Técnico de Soporte",
+      "institucion": "INCET · La Dorada",
+      "fechas": "2022"
+    },
+    {
+      "titulo": "Técnico en Manejo Ambiental",
+      "institucion": "SENA · La Dorada",
+      "fechas": "2020"
+    },
+    {
+      "titulo": "Bachiller Académico — Profundización en Ciencias Naturales",
+      "institucion": "I.E. Marco Fidel Suárez · La Dorada",
+      "fechas": "2020"
+    }
   ],
   "cursos": [
-    { "titulo": "Bootcamp de Programación Nivel Básico (159 h)", "institucion": "Talento Tech · MinTIC, U. de Antioquia y U. de Caldas", "fechas": "2025" },
-    { "titulo": "Creación de páginas web con bases de datos PHP y MySQL (40 h)", "institucion": "SENA", "fechas": "2024" },
-    { "titulo": "Aplicación de la calidad del software en el proceso de desarrollo (40 h)", "institucion": "SENA", "fechas": "2024" },
-    { "titulo": "I Encuentro de Semilleros SENNOVA y I Encuentro Internacional de CTeI", "institucion": "SENA", "fechas": "2024" },
-    { "titulo": "Inglés pre-intermedio (180 h)", "institucion": "Confa y Centro Colombo Americano", "fechas": "2019" }
+    {
+      "titulo": "Bootcamp de Programación Nivel Básico (159 h)",
+      "institucion": "Talento Tech · MinTIC, U. de Antioquia y U. de Caldas",
+      "fechas": "2025"
+    },
+    {
+      "titulo": "Creación de páginas web con bases de datos PHP y MySQL (40 h)",
+      "institucion": "SENA",
+      "fechas": "2024"
+    },
+    {
+      "titulo": "Aplicación de la calidad del software en el proceso de desarrollo (40 h)",
+      "institucion": "SENA",
+      "fechas": "2024"
+    },
+    {
+      "titulo": "I Encuentro de Semilleros SENNOVA y I Encuentro Internacional de CTeI",
+      "institucion": "SENA",
+      "fechas": "2024"
+    },
+    {
+      "titulo": "Inglés pre-intermedio (180 h)",
+      "institucion": "Confa y Centro Colombo Americano",
+      "fechas": "2019"
+    }
   ]
 }
